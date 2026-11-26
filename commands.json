@@ -1,0 +1,63 @@
+{
+  "_help": [
+    "Used only when the store runs with server.js (automatic delivery).",
+    "In GitHub Pages / UPI mode, staff run these by hand after checking the payment.",
+    "{player} = username, {qty} = quantity, {days} = qty x 30.",
+    "rcon: which .env RCON_<NAME>_* settings each shop uses."
+  ],
+  "shops": {
+    "lifesteal": {
+      "rcon": "LIFESTEAL"
+    },
+    "survival": {
+      "rcon": "SURVIVAL"
+    }
+  },
+  "items": {
+    "premium": [
+      "lp user {player} parent add premium"
+    ],
+    "ocean": [
+      "lp user {player} parent add ocean"
+    ],
+    "coconut": [
+      "lp user {player} parent add coconut"
+    ],
+    "turtle": [
+      "lp user {player} parent add turtle"
+    ],
+    "booster": [
+      "lp user {player} parent add booster"
+    ],
+    "mace": [
+      "lp user {player} parent add mace"
+    ],
+    "arane": [
+      "crate key give {player} arane {qty}"
+    ],
+    "special": [
+      "crate key give {player} special {qty}"
+    ],
+    "monthly": [
+      "crate key give {player} monthly {qty}"
+    ],
+    "slayer": [
+      "lp user {player} parent addtemp slayer {days}d accumulate"
+    ],
+    "demon": [
+      "lp user {player} parent addtemp demon {days}d accumulate"
+    ],
+    "immortal": [
+      "lp user {player} parent addtemp immortal {days}d accumulate"
+    ],
+    "rare": [
+      "crate key give {player} rare {qty}"
+    ],
+    "venomous": [
+      "crate key give {player} venomous {qty}"
+    ],
+    "mythic": [
+      "crate key give {player} mythic {qty}"
+    ]
+  }
+}

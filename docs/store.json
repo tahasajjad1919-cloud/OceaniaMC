@@ -1,17 +1,9 @@
 {
   "_help": [
-    "Prices are in INR (whole rupees).",
-    "type: 'rank' (bought once, permanent), 'monthly' (player picks 1-12 months), 'key' (stack up to 20).",
-    "'commands' run on that shop's Minecraft server via RCON after payment.",
-    "Placeholders: {player} = username, {qty} = quantity, {days} = qty x 30 (for monthly ranks).",
-    "'rcon' picks which server: LIFESTEAL uses RCON_LIFESTEAL_* from .env, SURVIVAL uses RCON_SURVIVAL_* (falls back to RCON_*).",
-    "image: a Minecraft item name (e.g. \"diamond_sword\") or a full image URL. Shop \"images\" are the 3 items shown on its card."
+    "Prices are INR. type: rank (permanent), monthly (1-12 months), key (up to 20).",
+    "image: Minecraft item name (e.g. diamond_sword) or a full image URL.",
+    "Everything in this file is public on the website."
   ],
-  "goal": {
-    "monthly": 5000,
-    "label": "Monthly server goal"
-  },
-  "showRecentPurchases": true,
   "coupons": [
     {
       "code": "OCEANIC10",
@@ -19,6 +11,10 @@
       "active": true
     }
   ],
+  "goal": {
+    "monthly": 5000,
+    "label": "Monthly server goal"
+  },
   "shops": [
     {
       "id": "lifesteal",
@@ -26,8 +22,12 @@
       "tagline": "Steal hearts, survive the chaos and climb to the top.",
       "icon": "fa-heart-pulse",
       "color": "#ff4d6d",
-      "rcon": "LIFESTEAL",
       "featured": "mace",
+      "images": [
+        "netherite_sword",
+        "totem_of_undying",
+        "golden_apple"
+      ],
       "categories": [
         {
           "id": "ranks",
@@ -47,10 +47,7 @@
                 "2 home sets",
                 "Coloured chat"
               ],
-              "image": "gold_ingot",
-              "commands": [
-                "lp user {player} parent add premium"
-              ]
+              "image": "gold_ingot"
             },
             {
               "id": "ocean",
@@ -65,10 +62,7 @@
                 "4 home sets",
                 "/fly in lobby"
               ],
-              "image": "heart_of_the_sea",
-              "commands": [
-                "lp user {player} parent add ocean"
-              ]
+              "image": "heart_of_the_sea"
             },
             {
               "id": "coconut",
@@ -83,10 +77,7 @@
                 "5 home sets",
                 "/nick"
               ],
-              "image": "cocoa_beans",
-              "commands": [
-                "lp user {player} parent add coconut"
-              ]
+              "image": "cocoa_beans"
             },
             {
               "id": "turtle",
@@ -101,10 +92,7 @@
                 "6 home sets",
                 "/enderchest"
               ],
-              "image": "turtle_helmet",
-              "commands": [
-                "lp user {player} parent add turtle"
-              ]
+              "image": "turtle_helmet"
             },
             {
               "id": "booster",
@@ -120,10 +108,7 @@
                 "8 home sets",
                 "/craft anywhere"
               ],
-              "image": "firework_rocket",
-              "commands": [
-                "lp user {player} parent add booster"
-              ]
+              "image": "firework_rocket"
             },
             {
               "id": "mace",
@@ -139,10 +124,7 @@
                 "10 home sets",
                 "All lower rank perks"
               ],
-              "image": "mace",
-              "commands": [
-                "lp user {player} parent add mace"
-              ]
+              "image": "mace"
             }
           ]
         },
@@ -162,10 +144,7 @@
                 "1x Arane crate key",
                 "Common & rare loot"
               ],
-              "image": "trial_key",
-              "commands": [
-                "crate key give {player} arane {qty}"
-              ]
+              "image": "trial_key"
             },
             {
               "id": "special",
@@ -178,10 +157,7 @@
                 "1x Special crate key",
                 "Rare & epic loot"
               ],
-              "image": "ominous_trial_key",
-              "commands": [
-                "crate key give {player} special {qty}"
-              ]
+              "image": "ominous_trial_key"
             },
             {
               "id": "monthly",
@@ -195,18 +171,10 @@
                 "1x Monthly crate key",
                 "Exclusive monthly items"
               ],
-              "image": "ender_eye",
-              "commands": [
-                "crate key give {player} monthly {qty}"
-              ]
+              "image": "ender_eye"
             }
           ]
         }
-      ],
-      "images": [
-        "netherite_sword",
-        "totem_of_undying",
-        "golden_apple"
       ]
     },
     {
@@ -215,8 +183,12 @@
       "tagline": "Build, explore and thrive in a classic survival world.",
       "icon": "fa-seedling",
       "color": "#34d399",
-      "rcon": "SURVIVAL",
       "featured": "immortal",
+      "images": [
+        "diamond_pickaxe",
+        "wheat",
+        "bread"
+      ],
       "categories": [
         {
           "id": "ranks",
@@ -236,10 +208,7 @@
                 "3 home sets",
                 "/workbench"
               ],
-              "image": "iron_sword",
-              "commands": [
-                "lp user {player} parent addtemp slayer {days}d accumulate"
-              ]
+              "image": "iron_sword"
             },
             {
               "id": "demon",
@@ -256,10 +225,7 @@
                 "/enderchest",
                 "/feed"
               ],
-              "image": "blaze_powder",
-              "commands": [
-                "lp user {player} parent addtemp demon {days}d accumulate"
-              ]
+              "image": "blaze_powder"
             },
             {
               "id": "immortal",
@@ -277,10 +243,7 @@
                 "/heal",
                 "All lower rank perks"
               ],
-              "image": "totem_of_undying",
-              "commands": [
-                "lp user {player} parent addtemp immortal {days}d accumulate"
-              ]
+              "image": "totem_of_undying"
             }
           ]
         },
@@ -300,10 +263,7 @@
                 "1x Rare crate key",
                 "Useful tools & resources"
               ],
-              "image": "amethyst_shard",
-              "commands": [
-                "crate key give {player} rare {qty}"
-              ]
+              "image": "amethyst_shard"
             },
             {
               "id": "venomous",
@@ -316,10 +276,7 @@
                 "1x Venomous crate key",
                 "Poison-themed gear & loot"
               ],
-              "image": "fermented_spider_eye",
-              "commands": [
-                "crate key give {player} venomous {qty}"
-              ]
+              "image": "fermented_spider_eye"
             },
             {
               "id": "mythic",
@@ -333,18 +290,10 @@
                 "1x Mythic crate key",
                 "Mythic weapons & armour"
               ],
-              "image": "nether_star",
-              "commands": [
-                "crate key give {player} mythic {qty}"
-              ]
+              "image": "nether_star"
             }
           ]
         }
-      ],
-      "images": [
-        "diamond_pickaxe",
-        "wheat",
-        "bread"
       ]
     }
   ]

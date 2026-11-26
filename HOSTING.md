@@ -1,4 +1,5 @@
 # Putting the store online with a Minecraft hosting panel
+n> In `docs/index.html` set `mode: "razorpay"` before using this guide.
 
 Most Minecraft hosts use a **Pterodactyl**-style panel. The store is a small Node.js program, so it
 runs as its own "server" in the same panel, next to your Minecraft servers.
@@ -12,7 +13,7 @@ runs as its own "server" in the same panel, next to your Minecraft servers.
 ## 2. Upload the files
 Either:
 - **File Manager:** upload everything from the GitHub repo **except** `node_modules`
-  (`server.js`, `package.json`, `package-lock.json`, `products.json`, the `public` folder), or
+  (`server.js`, `package.json`, `package-lock.json`, `commands.json`, the `docs` folder), or
 - **Git:** if the Node.js egg has a *Git Repo Address* setting, put
   `https://github.com/tahasajjad1919-cloud/OceanicMC.git` there and restart. (A private repo
   also needs a GitHub username + access token in the egg's settings.)
@@ -71,5 +72,5 @@ Open `https://store.oceanicmc.fun`. You should see the store.
   then swap to live keys in `.env` and restart.
 
 ## Updating prices later
-Edit `products.json` in the File Manager. Changes apply instantly (no restart needed).
-Edits to `public/index.html` also apply on page refresh.
+Edit `docs/store.json` (prices) or `commands.json` (commands) in the File Manager. Changes apply instantly (no restart needed).
+Edits to `docs/index.html` also apply on page refresh.

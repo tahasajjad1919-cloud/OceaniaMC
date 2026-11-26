@@ -9,7 +9,9 @@ import Razorpay from "razorpay";
 import { Rcon } from "rcon-client";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PRODUCTS_FILE = path.join(__dirname, "products.json");
+const SITE_DIR = path.join(__dirname, "docs");
+const STORE_FILE = path.join(SITE_DIR, "store.json");          // prices, perks, coupons (public)
+const COMMANDS_FILE = path.join(__dirname, "commands.json");   // in-game delivery commands
 const ORDERS_FILE = path.join(__dirname, "orders.json");
 const env = process.env;
 // Hosting panels (Pterodactyl etc.) hand out the port in SERVER_PORT.
@@ -33,11 +35,13 @@ function rconFor(name) {
 
 // ---------- products & orders ----------
 function loadProducts() {
-  const raw = JSON.parse(fs.readFileSync(PRODUCTS_FILE, "utf8"));
+  const raw = JSON.parse(fs.readFileSync(STORE_FILE, "utf8"));
+  const cmds = JSON.parse(fs.readFileSync(COMMANDS_FILE, "utf8"));
   const byId = {};
   for (const shop of raw.shops) for (const cat of shop.categories) for (const it of cat.items) {
-    if (byId[it.id]) throw new Error(`Duplicate product id "${it.id}" in products.json`);
-    byId[it.id] = { ...it, type: it.type || "key", shop: shop.id, shopName: shop.name, rcon: shop.rcon || "DEFAULT" };
+    if (byId[it.id]) throw new Error(`Duplicate product id "${it.id}" in store.json`);
+    byId[it.id] = { ...it, type: it.type || "key", shop: shop.id, shopName: shop.name,
+      rcon: cmds.shops?.[shop.id]?.rcon || "DEFAULT", commands: cmds.items?.[it.id] || [] };
   }
   return { raw, byId };
 }
@@ -114,14 +118,10 @@ app.post("/api/webhook", express.raw({ type: "application/json" }), (req, res) =
 
 app.use(express.json({ limit: "20kb" }));
 
-// Public catalogue (commands, rcon targets and coupon codes are never sent to visitors)
+// Public catalogue (commands and RCON targets are never sent to visitors)
 app.get("/api/products", (_req, res) => {
   const { raw } = loadProducts();
-  res.json({
-    shops: raw.shops.map(({ rcon, categories, ...s }) => ({
-      ...s, categories: categories.map(c => ({ ...c, items: c.items.map(({ commands, ...i }) => ({ type: "key", ...i })) })),
-    })),
-  });
+  res.json({ shops: raw.shops });
 });
 
 app.get("/api/coupon/:code", (req, res) => {
@@ -194,7 +194,7 @@ app.get("/api/order/:id", (req, res) => {
   res.json({ status: o.status, ign: o.ign, items: o.items.map(i => ({ name: i.name, qty: i.qty, shop: i.shop })) });
 });
 
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(SITE_DIR));
 
 function safeEqual(a, b) {
   const x = Buffer.from(String(a)), y = Buffer.from(String(b));
