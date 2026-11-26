@@ -12,7 +12,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PRODUCTS_FILE = path.join(__dirname, "products.json");
 const ORDERS_FILE = path.join(__dirname, "orders.json");
 const env = process.env;
-const { PORT = 3000, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, STORE_NAME = "OceanicMC Store" } = env;
+// Hosting panels (Pterodactyl etc.) hand out the port in SERVER_PORT.
+const PORT = env.PORT || env.SERVER_PORT || 3000;
+const { RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, STORE_NAME = "OceanicMC Store" } = env;
 
 if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET) {
   console.warn("⚠  RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET missing in .env — checkout will not work.");

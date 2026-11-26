@@ -48,8 +48,8 @@ copy .env.example .env      (then fill it in)
 npm install
 npm start
 ```
-Open http://localhost:3000. To go public, host it on a VPS with a domain + HTTPS
-(Razorpay needs HTTPS for live payments).
+Open http://localhost:3000. **To put it online, follow [HOSTING.md](HOSTING.md)** (Minecraft hosting
+panel + free Cloudflare HTTPS at store.oceanicmc.fun).
 
 ## Test payment
 With test keys, pay with UPI ID `success@razorpay` (or `failure@razorpay`).
