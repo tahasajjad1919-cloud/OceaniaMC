@@ -1,0 +1,6 @@
+node_modules/
+.env
+orders.json
+orders.json.tmp
+*.log
+.claude/

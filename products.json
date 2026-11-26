@@ -1,0 +1,351 @@
+{
+  "_help": [
+    "Prices are in INR (whole rupees).",
+    "type: 'rank' (bought once, permanent), 'monthly' (player picks 1-12 months), 'key' (stack up to 20).",
+    "'commands' run on that shop's Minecraft server via RCON after payment.",
+    "Placeholders: {player} = username, {qty} = quantity, {days} = qty x 30 (for monthly ranks).",
+    "'rcon' picks which server: LIFESTEAL uses RCON_LIFESTEAL_* from .env, SURVIVAL uses RCON_SURVIVAL_* (falls back to RCON_*).",
+    "image: a Minecraft item name (e.g. \"diamond_sword\") or a full image URL. Shop \"images\" are the 3 items shown on its card."
+  ],
+  "goal": {
+    "monthly": 5000,
+    "label": "Monthly server goal"
+  },
+  "showRecentPurchases": true,
+  "coupons": [
+    {
+      "code": "OCEANIC10",
+      "percent": 10,
+      "active": true
+    }
+  ],
+  "shops": [
+    {
+      "id": "lifesteal",
+      "name": "Lifesteal",
+      "tagline": "Steal hearts, survive the chaos and climb to the top.",
+      "icon": "fa-heart-pulse",
+      "color": "#ff4d6d",
+      "rcon": "LIFESTEAL",
+      "featured": "mace",
+      "categories": [
+        {
+          "id": "ranks",
+          "name": "Ranks",
+          "icon": "fa-crown",
+          "items": [
+            {
+              "id": "premium",
+              "type": "rank",
+              "name": "Premium",
+              "price": 119,
+              "color": "#f5b324",
+              "icon": "fa-star",
+              "perks": [
+                "Premium chat prefix",
+                "/kit premium",
+                "2 home sets",
+                "Coloured chat"
+              ],
+              "image": "gold_ingot",
+              "commands": [
+                "lp user {player} parent add premium"
+              ]
+            },
+            {
+              "id": "ocean",
+              "type": "rank",
+              "name": "Ocean",
+              "price": 180,
+              "color": "#2f9bff",
+              "icon": "fa-water",
+              "perks": [
+                "Ocean chat prefix",
+                "/kit ocean",
+                "4 home sets",
+                "/fly in lobby"
+              ],
+              "image": "heart_of_the_sea",
+              "commands": [
+                "lp user {player} parent add ocean"
+              ]
+            },
+            {
+              "id": "coconut",
+              "type": "rank",
+              "name": "Coconut",
+              "price": 200,
+              "color": "#c08552",
+              "icon": "fa-tree",
+              "perks": [
+                "Coconut chat prefix",
+                "/kit coconut",
+                "5 home sets",
+                "/nick"
+              ],
+              "image": "cocoa_beans",
+              "commands": [
+                "lp user {player} parent add coconut"
+              ]
+            },
+            {
+              "id": "turtle",
+              "type": "rank",
+              "name": "Turtle",
+              "price": 220,
+              "color": "#2ecc71",
+              "icon": "fa-shield-halved",
+              "perks": [
+                "Turtle chat prefix",
+                "/kit turtle",
+                "6 home sets",
+                "/enderchest"
+              ],
+              "image": "turtle_helmet",
+              "commands": [
+                "lp user {player} parent add turtle"
+              ]
+            },
+            {
+              "id": "booster",
+              "type": "rank",
+              "name": "Booster",
+              "price": 234,
+              "color": "#ff5fd2",
+              "icon": "fa-rocket",
+              "tag": "Popular",
+              "perks": [
+                "Booster chat prefix",
+                "/kit booster",
+                "8 home sets",
+                "/craft anywhere"
+              ],
+              "image": "firework_rocket",
+              "commands": [
+                "lp user {player} parent add booster"
+              ]
+            },
+            {
+              "id": "mace",
+              "type": "rank",
+              "name": "Mace",
+              "price": 250,
+              "color": "#a259ff",
+              "icon": "fa-gavel",
+              "tag": "Best value",
+              "perks": [
+                "Mace chat prefix",
+                "/kit mace",
+                "10 home sets",
+                "All lower rank perks"
+              ],
+              "image": "mace",
+              "commands": [
+                "lp user {player} parent add mace"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keys",
+          "name": "Crate Keys",
+          "icon": "fa-key",
+          "items": [
+            {
+              "id": "arane",
+              "type": "key",
+              "name": "Arane Key",
+              "price": 40,
+              "color": "#4dd0e1",
+              "icon": "fa-key",
+              "perks": [
+                "1x Arane crate key",
+                "Common & rare loot"
+              ],
+              "image": "trial_key",
+              "commands": [
+                "crate key give {player} arane {qty}"
+              ]
+            },
+            {
+              "id": "special",
+              "type": "key",
+              "name": "Special Crate",
+              "price": 60,
+              "color": "#ff9f43",
+              "icon": "fa-box-open",
+              "perks": [
+                "1x Special crate key",
+                "Rare & epic loot"
+              ],
+              "image": "ominous_trial_key",
+              "commands": [
+                "crate key give {player} special {qty}"
+              ]
+            },
+            {
+              "id": "monthly",
+              "type": "key",
+              "name": "Monthly Crate",
+              "price": 150,
+              "color": "#ef3b5d",
+              "icon": "fa-gift",
+              "tag": "Limited",
+              "perks": [
+                "1x Monthly crate key",
+                "Exclusive monthly items"
+              ],
+              "image": "ender_eye",
+              "commands": [
+                "crate key give {player} monthly {qty}"
+              ]
+            }
+          ]
+        }
+      ],
+      "images": [
+        "netherite_sword",
+        "totem_of_undying",
+        "golden_apple"
+      ]
+    },
+    {
+      "id": "survival",
+      "name": "Survival",
+      "tagline": "Build, explore and thrive in a classic survival world.",
+      "icon": "fa-seedling",
+      "color": "#34d399",
+      "rcon": "SURVIVAL",
+      "featured": "immortal",
+      "categories": [
+        {
+          "id": "ranks",
+          "name": "Ranks",
+          "icon": "fa-crown",
+          "items": [
+            {
+              "id": "slayer",
+              "type": "monthly",
+              "name": "Slayer",
+              "price": 40,
+              "color": "#38bdf8",
+              "icon": "fa-khanda",
+              "perks": [
+                "Slayer chat prefix",
+                "/kit slayer",
+                "3 home sets",
+                "/workbench"
+              ],
+              "image": "iron_sword",
+              "commands": [
+                "lp user {player} parent addtemp slayer {days}d accumulate"
+              ]
+            },
+            {
+              "id": "demon",
+              "type": "monthly",
+              "name": "Demon",
+              "price": 80,
+              "color": "#f97316",
+              "icon": "fa-fire",
+              "tag": "Popular",
+              "perks": [
+                "Demon chat prefix",
+                "/kit demon",
+                "5 home sets",
+                "/enderchest",
+                "/feed"
+              ],
+              "image": "blaze_powder",
+              "commands": [
+                "lp user {player} parent addtemp demon {days}d accumulate"
+              ]
+            },
+            {
+              "id": "immortal",
+              "type": "monthly",
+              "name": "Immortal",
+              "price": 140,
+              "color": "#facc15",
+              "icon": "fa-infinity",
+              "tag": "Best value",
+              "perks": [
+                "Immortal chat prefix",
+                "/kit immortal",
+                "10 home sets",
+                "/fly in spawn",
+                "/heal",
+                "All lower rank perks"
+              ],
+              "image": "totem_of_undying",
+              "commands": [
+                "lp user {player} parent addtemp immortal {days}d accumulate"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keys",
+          "name": "Crate Keys",
+          "icon": "fa-key",
+          "items": [
+            {
+              "id": "rare",
+              "type": "key",
+              "name": "Rare Key",
+              "price": 30,
+              "color": "#60a5fa",
+              "icon": "fa-key",
+              "perks": [
+                "1x Rare crate key",
+                "Useful tools & resources"
+              ],
+              "image": "amethyst_shard",
+              "commands": [
+                "crate key give {player} rare {qty}"
+              ]
+            },
+            {
+              "id": "venomous",
+              "type": "key",
+              "name": "Venomous Key",
+              "price": 59,
+              "color": "#84cc16",
+              "icon": "fa-spider",
+              "perks": [
+                "1x Venomous crate key",
+                "Poison-themed gear & loot"
+              ],
+              "image": "fermented_spider_eye",
+              "commands": [
+                "crate key give {player} venomous {qty}"
+              ]
+            },
+            {
+              "id": "mythic",
+              "type": "key",
+              "name": "Mythic Key",
+              "price": 140,
+              "color": "#c084fc",
+              "icon": "fa-dragon",
+              "tag": "Rarest",
+              "perks": [
+                "1x Mythic crate key",
+                "Mythic weapons & armour"
+              ],
+              "image": "nether_star",
+              "commands": [
+                "crate key give {player} mythic {qty}"
+              ]
+            }
+          ]
+        }
+      ],
+      "images": [
+        "diamond_pickaxe",
+        "wheat",
+        "bread"
+      ]
+    }
+  ]
+}
