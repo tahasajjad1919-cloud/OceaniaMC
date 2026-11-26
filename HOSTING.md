@@ -1,5 +1,6 @@
 # Putting the store online with a Minecraft hosting panel
-n> In `docs/index.html` set `mode: "razorpay"` before using this guide.
+
+> Only needed for **automatic mode**. The normal site already runs on GitHub Pages. In `docs/index.html` set `mode: "razorpay"` before using this guide.
 
 Most Minecraft hosts use a **Pterodactyl**-style panel. The store is a small Node.js program, so it
 runs as its own "server" in the same panel, next to your Minecraft servers.
