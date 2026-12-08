@@ -53,22 +53,22 @@ Use a **strong password**. On panels, the RCON port is usually reachable from th
 
 Test it: start the store. A paid test order should show `[deliver ...]` lines in the store console.
 
-## 5. Give it a proper address with HTTPS (store.oceanicmc.fun)
+## 5. Give it a proper address with HTTPS (store.oceaniamc.fun)
 The panel gives the store an address like `123.45.67.89:25601`. Razorpay needs a secure `https://`
 address for real payments. The free way is **Cloudflare**:
 
-1. Add `oceanicmc.fun` to a free Cloudflare account (cloudflare.com) and switch your domain's
+1. Add `oceaniamc.fun` to a free Cloudflare account (cloudflare.com) and switch your domain's
    nameservers to Cloudflare's (where you bought the domain).
 2. **DNS** → add an `A` record: name `store`, value = the store's IP from the panel, **Proxy ON** (orange cloud).
    Keep your `play` record **Proxy OFF** (grey cloud), or Minecraft players can't connect.
-3. **Rules → Origin Rules** → create a rule: *Hostname equals `store.oceanicmc.fun`* →
+3. **Rules → Origin Rules** → create a rule: *Hostname equals `store.oceaniamc.fun`* →
    **Destination port** = the store's panel port.
 4. **SSL/TLS** → set mode to **Flexible**.
 
-Open `https://store.oceanicmc.fun`. You should see the store.
+Open `https://store.oceaniamc.fun`. You should see the store.
 
 ## 6. Razorpay
-- Webhook URL: `https://store.oceanicmc.fun/api/webhook` (event `payment.captured`).
+- Webhook URL: `https://store.oceaniamc.fun/api/webhook` (event `payment.captured`).
 - Make a test payment with test keys (UPI `success@razorpay`), check the item arrives in-game,
   then swap to live keys in `.env` and restart.
 

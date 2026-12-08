@@ -1,4 +1,4 @@
-// OceanicMC store backend: Razorpay (UPI, cards, netbanking) + automatic in-game delivery via RCON.
+// OceaniaMC store backend: Razorpay (UPI, cards, netbanking) + automatic in-game delivery via RCON.
 import "dotenv/config";
 import express from "express";
 import crypto from "node:crypto";
@@ -16,7 +16,7 @@ const ORDERS_FILE = path.join(__dirname, "orders.json");
 const env = process.env;
 // Hosting panels (Pterodactyl etc.) hand out the port in SERVER_PORT.
 const PORT = env.PORT || env.SERVER_PORT || 3000;
-const { RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, STORE_NAME = "OceanicMC Store" } = env;
+const { RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, STORE_NAME = "OceaniaMC Store" } = env;
 
 if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET) {
   console.warn("⚠  RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET missing in .env — checkout will not work.");

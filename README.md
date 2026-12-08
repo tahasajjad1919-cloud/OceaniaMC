@@ -1,13 +1,13 @@
-# OceanicMC Store
+# OceaniaMC Store
 
-Website + store for **OceanicMC** (`play.oceanicmc.fun`) with two shops: **Lifesteal** and **Survival**.
+Website + store for **OceaniaMC** (`play.oceaniamc.fun`) with two shops: **Lifesteal** and **Survival**.
 
 **Live site:** https://tahasajjad1919-cloud.github.io/OceaniaMC/
 
 ## Files
 | File | What it's for |
 |---|---|
-| `docs/index.html` | The website. Edit the `CONFIG` block at the top: **UPI ID**, IP, Discord, email, announcement bar, exchange rates |
+| `docs/index.html` | The website. Edit the `CONFIG` block at the top: `mode`, IP, Discord link, email, announcement bar, exchange rates |
 | `docs/store.json` | Both shops: ranks, keys, **prices (INR)**, perks, colours, item pictures, coupon codes |
 | `docs/logo.png` | Logo (a 512×512 version looks sharpest) |
 | `commands.json` | The in-game command for each item (staff run these after a payment) |
@@ -15,20 +15,22 @@ Website + store for **OceanicMC** (`play.oceanicmc.fun`) with two shops: **Lifes
 
 Any change you push to the `main` branch shows up on the live site within a minute or two.
 
-## How buying works (GitHub Pages / UPI mode)
-1. A player adds items to the cart, enters their username and clicks **Pay**.
-2. A UPI QR code appears with the exact amount and an order code like `OMC-6PS8Z`.
-3. They pay with GPay/PhonePe/Paytm, then open a **Discord ticket** with the order code + screenshot.
-4. Staff check the payment arrived in your UPI app (the order code is in the payment note), then
-   run the matching command from `commands.json`, e.g.
+## How buying works (`mode: "discord"`, the current setting)
+1. A player clicks **Buy now** on an item, or fills their cart and clicks **Buy on Discord**.
+2. Their order (code like `OMC-6PS8Z`, username, items, total) is copied to their clipboard and they
+   are sent to https://discord.gg/X9euzfxEtW.
+3. They open a ticket, paste the order and pay the way your staff tell them.
+4. Staff confirm the payment, then run the matching command from `commands.json`, e.g.
    - `lp user Steve parent add mace` (Lifesteal rank, permanent)
    - `lp user Steve parent addtemp immortal 60d accumulate` (Survival rank, 2 months = 60 days)
    - `crate key give Steve mythic 2`
 
 Item types in `store.json`: `rank` = permanent, `monthly` = 1–12 months (30 days each), `key` = up to 20.
 
-**Always check the amount in your UPI app before delivering.** Prices and coupons are applied in the
-player's browser in this mode, so the payment itself is the proof.
+**Always check the payment amount before delivering.** Prices and coupons are worked out in the
+player's browser, so the payment itself is the proof.
+
+Other modes: `"upi"` shows a UPI QR code on the site (set `upiId` too); `"razorpay"` needs `server.js` (below).
 
 ## Turning on GitHub Pages (one time)
 Repo **Settings → Pages → Build and deployment**: Source **Deploy from a branch**, Branch **main**,

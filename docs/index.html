@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OceanicMC Store</title>
-<meta name="description" content="Official OceanicMC store: ranks and crate keys for Lifesteal and Survival.">
+<title>OceaniaMC Store</title>
+<meta name="description" content="Official OceaniaMC store: ranks and crate keys for Lifesteal and Survival.">
 <meta name="theme-color" content="#060e18">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -441,28 +441,29 @@ footer .wrap{padding-top:48px}
 
 <!-- ======================================================================
      EDIT YOUR SERVER SETTINGS HERE
-     Ranks, keys and prices (INR) live in products.json next to server.js.
+     Ranks, keys and prices (INR) live in docs/store.json.
 ====================================================================== -->
 <script>
 const CONFIG = {
-  // "upi"      = works on GitHub Pages: players pay by UPI QR, staff deliver after checking the payment.
+  // "discord"  = Buy copies the order details and sends the player to your Discord to finish the purchase.
+  // "upi"      = players pay by UPI QR on the site, staff deliver after checking the payment.
   // "razorpay" = needs server.js running: automatic payment check + automatic in-game delivery.
-  mode: "upi",
-  upiId: "",                // <-- your UPI ID, e.g. "oceanicmc@okaxis" (required for "upi" mode)
-  upiName: "OceanicMC",     // name shown in the player's UPI app
-  name: "OceanicMC",
+  mode: "discord",
+  upiId: "",                // <-- your UPI ID, e.g. "oceaniamc@okaxis" (required for "upi" mode)
+  upiName: "OceaniaMC",     // name shown in the player's UPI app
+  name: "OceaniaMC",
   tagline: "A Minecraft network with Lifesteal and Survival. Jump in with friends and make waves.",
   logo: "logo.png",
-  ip: "play.oceanicmc.fun",
+  ip: "play.oceaniamc.fun",
   bedrockPort: "19132",
   version: "Java & Bedrock 1.21",
-  discordInvite: "https://discord.gg/oceanicmc",
+  discordInvite: "https://discord.gg/X9euzfxEtW",
   discordGuildId: "",       // optional: live Discord member count (enable Server Widget in Discord)
   supportEmail: "oceanmc67@gmail.com",
   // Minecraft item pictures (products.json "image": "diamond_sword" etc.)
   itemImages: "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21/assets/minecraft/textures/item/",
   blockImages: "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21/assets/minecraft/textures/block/",
-  announcement: 'Use code <b data-code="OCEANIC10">OCEANIC10</b> for 10% off your order!',   // "" to hide
+  announcement: 'Use code <b data-code="OCEANIA10">OCEANIA10</b> for 10% off your order!',   // "" to hide
   currencies: {             // 1 INR = x (display only, payments are always charged in INR)
     INR: { rate: 1,      locale: "en-IN" },
     USD: { rate: 0.0118, locale: "en-US" },
@@ -477,7 +478,7 @@ const CONFIG = {
 
 <header class="topbar" id="topbar">
   <div class="wrap">
-    <a href="#/" class="brand"><img src="logo.png" alt=""><span>Oceanic<em>MC</em></span></a>
+    <a href="#/" class="brand"><img src="logo.png" alt=""><span>Oceania<em>MC</em></span></a>
     <nav class="links" id="links">
       <a href="#/" data-r="home">Home</a>
       <a href="#/store" data-r="store">Store</a>
@@ -500,7 +501,7 @@ const CONFIG = {
     <div class="wrap">
       <div>
         <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking server…</span></div>
-        <h1>Welcome to <em>OceanicMC</em></h1>
+        <h1>Welcome to <em>OceaniaMC</em></h1>
         <p class="lead" id="tagline"></p>
         <div class="ip">
           <i class="fa-solid fa-server"></i>
@@ -514,7 +515,7 @@ const CONFIG = {
       </div>
       <div class="hero-art">
         <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-        <img class="logo-img" src="logo.png" alt="OceanicMC logo">
+        <img class="logo-img" src="logo.png" alt="OceaniaMC logo">
         <img class="mc orbit o1" data-item="heart_of_the_sea" alt="">
         <img class="mc orbit o2" data-item="trident" alt="">
         <img class="mc orbit o3" data-item="nautilus_shell" alt="">
@@ -555,7 +556,7 @@ const CONFIG = {
 <!-- ================= STORE PICKER ================= -->
 <div class="page" id="page-store">
   <div class="store-hero wrap">
-    <div class="eyebrow">OceanicMC Store</div>
+    <div class="eyebrow">OceaniaMC Store</div>
     <h1>Where do you play?</h1>
     <p>Pick a realm to see its ranks and crate keys. Your cart works across both.</p>
   </div>
@@ -606,7 +607,7 @@ const CONFIG = {
 
 <!-- ================= HELP ================= -->
 <div class="page" id="page-help">
-  <div class="store-hero wrap"><div class="eyebrow">Help centre</div><h1>Questions &amp; answers</h1><p>Everything you need to know about buying on OceanicMC.</p></div>
+  <div class="store-hero wrap"><div class="eyebrow">Help centre</div><h1>Questions &amp; answers</h1><p>Everything you need to know about buying on OceaniaMC.</p></div>
   <section style="padding-top:36px">
     <div class="wrap">
       <div class="faq" id="faq">
@@ -629,7 +630,7 @@ const CONFIG = {
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="#/" class="brand"><img src="logo.png" alt=""><span>Oceanic<em>MC</em></span></a>
+        <a href="#/" class="brand"><img src="logo.png" alt=""><span>Oceania<em>MC</em></span></a>
         <p id="footTag"></p>
         <div class="socials">
           <a class="icon-btn dlink" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
@@ -684,7 +685,8 @@ const MAX = { rank:1, monthly:12, key:20 };
 const TYPE_LABEL = { rank:"Lifetime", monthly:"Monthly", key:"Crate key" };
 
 let SHOPS = [], ITEMS = {}, COUPONS = [];
-const UPI = CONFIG.mode === "upi";
+const DISCORD = CONFIG.mode === "discord";
+const UPI = CONFIG.mode === "upi" || DISCORD;   // both run without server.js (GitHub Pages)
 let currency = ls.get("cur", CONFIG.defaultCurrency); if(!CONFIG.currencies[currency]) currency = CONFIG.defaultCurrency;
 let cart = ls.get("cart", {});          // { id: qty }
 let user = ls.get("ign", "");
@@ -749,7 +751,9 @@ function initStatic(){
   $$(".mlink-i").forEach(a=>a.href="mailto:"+CONFIG.supportEmail);
   $("#copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}. All rights reserved.`;
   if(UPI){
-    $("#secureLine").innerHTML = `<span><i class="fa-solid fa-qrcode"></i> UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span>`;
+    $("#secureLine").innerHTML = DISCORD
+      ? `<span><i class="fa-brands fa-discord"></i> Your order is completed in our Discord</span>`
+      : `<span><i class="fa-solid fa-qrcode"></i> UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span>`;
     $("#recentHome").closest("section").classList.add("hidden");
     $("#recentShop").closest(".panel").classList.add("hidden");
     $("#goalShop").classList.add("hidden");
@@ -838,7 +842,7 @@ function openProduct(id){
       </div>
       <div class="m-actions">
         <button class="btn btn-ghost" onclick="setQty('${id}',mQty,true);closeModal()"><i class="fa-solid fa-cart-plus"></i> ${cart[id]?"Update cart":"Add to cart"}</button>
-        <button class="btn btn-realm" style="--realm:${p.color}" onclick="setQty('${id}',mQty);closeModal();openCart()">Buy now <i class="fa-solid fa-arrow-right"></i></button>
+        <button class="btn btn-realm" style="--realm:${p.color}" onclick="buyNow('${id}')">${DISCORD?`<i class="fa-brands fa-discord"></i> Buy now`:`Buy now <i class="fa-solid fa-arrow-right"></i>`}</button>
       </div>
     </div>`);
   window._mItem = p;
@@ -954,6 +958,7 @@ async function checkout(){
   const t = cartTotals(); if(!t.ids.length) return;
   const name = $("#ign").value.trim();
   if(!IGN_RE.test(name)){ $("#ign").classList.add("err"); $("#ign").focus(); return toast("Enter a valid Minecraft username","fa-circle-xmark"); }
+  if(DISCORD) return goDiscord(t.ids.map(id=>({ p:ITEMS[id], q:cart[id] })), name, true);
   if(UPI) return upiCheckout(name, t);
   if(typeof Razorpay==="undefined") return toast("Payment window blocked. Disable your ad-blocker and retry.","fa-circle-xmark");
   if(!$("#giftT").checked && !user){ user=name; ls.set("ign",name); renderUser(); }
@@ -990,7 +995,34 @@ async function onPaid(resp,name){
       <a class="btn btn-primary btn-block" href="${CONFIG.discordInvite}" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Open Discord</a></div>`);
   }
 }
-function setPaying(b){ paying=b; const btn=$("#payBtn"); btn.disabled=b; btn.innerHTML = b?`<i class="fa-solid fa-spinner fa-spin"></i> <span>Opening payment…</span>`:`<i class="fa-solid fa-lock"></i> <span>Pay ${fmt(cartTotals().total)} securely</span>`; }
+function setPaying(b){ paying=b; const btn=$("#payBtn"); btn.disabled=b;
+  btn.innerHTML = b ? `<i class="fa-solid fa-spinner fa-spin"></i> <span>Opening…</span>`
+    : DISCORD ? `<i class="fa-brands fa-discord"></i> <span>Buy ${fmt(cartTotals().total)} on Discord</span>`
+    : `<i class="fa-solid fa-lock"></i> <span>Pay ${fmt(cartTotals().total)} securely</span>`; }
+
+/* ================= Discord checkout ================= */
+// "Buy now" in a product pop-up
+function buyNow(id){
+  setQty(id, mQty);
+  if(!DISCORD){ closeModal(); return openCart(); }
+  goDiscord([{ p:ITEMS[id], q:mQty }], user, false);
+}
+// Copies the order for a Discord ticket, then sends the player to the Discord server.
+function goDiscord(list, name, fromCart){
+  const code = "OMC-" + Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
+  const sub = list.reduce((s,x)=>s+x.p.price*x.q,0);
+  const disc = fromCart && coupon ? Math.round(sub*coupon.percent/100) : 0;
+  const lines = list.map(({p,q})=>`- ${p.shop.name} ${p.name}${p.type==="monthly"?` (${q} month${q>1?"s":""})`:p.type==="key"?` x${q}`:""}: ${inr(p.price*q)}`);
+  const text = [`Order ${code}`, `Username: ${name || "(type your Minecraft username)"}`, ...lines,
+    disc ? `Coupon: ${coupon.code} (-${inr(disc)})` : "", `Total: ${inr(sub-disc)}`].filter(Boolean).join("\n");
+  ls.set("orders",[{code,name,text,at:new Date().toISOString()},...ls.get("orders",[])].slice(0,10));
+  copyText(text);
+  closeCart();
+  showModal(`<div class="m-center"><div class="big" style="color:#5865f2"><i class="fa-brands fa-discord"></i></div>
+    <h3>Taking you to Discord…</h3><p>Your order <b style="color:var(--text)">${code}</b> is copied. Open a ticket and paste it there so staff can complete your purchase.</p>
+    <a class="btn btn-primary btn-block" href="${CONFIG.discordInvite}"><i class="fa-brands fa-discord"></i> Go now</a></div>`);
+  setTimeout(()=>{ location.href = CONFIG.discordInvite; }, 1400);
+}
 
 /* ================= UPI checkout (GitHub Pages mode) ================= */
 function upiCheckout(name, t){
@@ -1028,7 +1060,7 @@ function upiDone(){
   copyText(window._upiSummary);
   cart={}; coupon=null; ls.set("coupon",null); saveCart(); closeCart();
   showModal(`<div class="m-center"><div class="big" style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i></div>
-    <h3>Thanks for supporting OceanicMC!</h3><p>Your order details are copied. Paste them in a Discord ticket with your payment screenshot and staff will deliver your items.</p>
+    <h3>Thanks for supporting OceaniaMC!</h3><p>Your order details are copied. Paste them in a Discord ticket with your payment screenshot and staff will deliver your items.</p>
     <a class="btn btn-primary btn-block" href="${CONFIG.discordInvite}" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Open a ticket</a></div>`);
 }
 function copyText(s,msg){ (navigator.clipboard?.writeText(s)||Promise.reject()).then(()=>msg&&toast(msg),()=>{}); }
