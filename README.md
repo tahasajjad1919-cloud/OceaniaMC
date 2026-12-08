@@ -2,7 +2,7 @@
 
 Website + store for **OceanicMC** (`play.oceanicmc.fun`) with two shops: **Lifesteal** and **Survival**.
 
-**Live site:** https://tahasajjad1919-cloud.github.io/OceanicMC/
+**Live site:** https://tahasajjad1919-cloud.github.io/OceaniaMC/
 
 ## Files
 | File | What it's for |

@@ -16,7 +16,7 @@ Either:
 - **File Manager:** upload everything from the GitHub repo **except** `node_modules`
   (`server.js`, `package.json`, `package-lock.json`, `commands.json`, the `docs` folder), or
 - **Git:** if the Node.js egg has a *Git Repo Address* setting, put
-  `https://github.com/tahasajjad1919-cloud/OceanicMC.git` there and restart. (A private repo
+  `https://github.com/tahasajjad1919-cloud/OceaniaMC.git` there and restart. (A private repo
   also needs a GitHub username + access token in the egg's settings.)
 
 Set the startup file to `server.js` (or the startup command to `npm start`).
