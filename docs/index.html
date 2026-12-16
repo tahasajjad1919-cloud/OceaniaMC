@@ -277,6 +277,39 @@ footer{padding:56px 0 30px}.soc a{width:46px;height:46px}
  .btns{margin:0;max-width:none}
  .hero{padding-bottom:70px}.waves{height:70px}
 }
+/* ===== open, airy layout + compact buttons ===== */
+.hero{padding-bottom:110px}
+.top{padding:40px 0 38px}
+.bar{background:rgba(15,22,36,.55);border-color:rgba(140,190,255,.12)}
+main{padding:44px 0 100px}
+.grid{gap:32px}
+.info{gap:32px;margin-top:56px}
+.crumb{margin-bottom:34px;gap:18px}
+.cat{min-height:210px;padding:34px 40px;box-shadow:0 4px 0 #0f3f94,0 24px 50px rgba(0,0,0,.28)}
+.cat h2{letter-spacing:.5px}
+.cat p{font-weight:600;color:#cfe5ff;margin-top:10px}
+.box{padding:50px 46px 46px;background:linear-gradient(180deg,rgba(18,27,45,.8),rgba(10,15,26,.8));border-color:rgba(140,190,255,.1)}
+.box p{color:#b8c4d9}
+.prod{padding:30px 32px;gap:30px;background:linear-gradient(160deg,rgba(18,27,45,.85),rgba(10,15,26,.85));border-color:rgba(140,190,255,.1)}
+.thumb{background:radial-gradient(circle at 50% 40%,#1c3363,#0c1322 72%)}
+.pinfo h3{font-weight:700;letter-spacing:.2px}
+.price{margin:6px 0 20px;font-weight:700}
+.btns{display:flex;gap:10px;max-width:none}
+.btns button{flex:none;min-height:40px;border-radius:999px;font-size:15px}
+.btns .bi{width:44px}
+.btns .bc{width:auto;padding:0 18px;display:inline-flex;gap:8px;font-size:14px;font-weight:700}
+.btns .bc svg{width:16px;height:15px}
+footer{margin-top:60px}
+@media(max-width:860px){.grid{gap:22px}.info{gap:22px;margin-top:40px}.cat{min-height:160px;padding:28px 30px}}
+@media(max-width:520px){
+ main{padding:30px 0 70px}
+ .grid{gap:16px}.info{margin-top:30px}
+ .cat{min-height:128px;padding:22px 24px}
+ .crumb{margin-bottom:22px}
+ .prod{padding:18px;gap:16px}
+ .btns button{min-height:38px}.btns .bi{width:40px}.btns .bc{padding:0 14px}
+ .box{padding:38px 22px 30px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pill,.logo-w,.bar,.rv{opacity:1!important;transform:none!important}#load{display:none}}
 </style>
 </head>
@@ -437,7 +470,7 @@ function list(id){
    <div class="prod rv">
     <div class="thumb">${px(s,pal)}<div class="tag">${n.replace(/ Rank$/,'').toUpperCase()}<i>${c.mode.toUpperCase()}</i></div></div>
     <div class="pinfo"><h3>${n}</h3><div class="price">${inr(p)}</div>
-     <div class="btns"><button class="bi" data-info="${id}|${i}" aria-label="About ${n}">i</button><button class="bc" data-add="${id}|${i}" aria-label="Add ${n} to basket">${cart}</button></div>
+     <div class="btns"><button class="bi" data-info="${id}|${i}" aria-label="About ${n}">i</button><button class="bc" data-add="${id}|${i}" aria-label="Add ${n} to basket">${cart}<span>Add</span></button></div>
     </div>
    </div>`).join('')+`</div>`;
 }
