@@ -1,1134 +1,533 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OceaniaMC Store</title>
-<meta name="description" content="Official OceaniaMC store: ranks and crate keys for Lifesteal and Survival.">
-<meta name="theme-color" content="#060e18">
+<meta name="claude:search" content="Online store for the OceaniaMC Minecraft server where players browse and buy ranks, crate keys and unbans for the Survival and Lifesteal modes. It has category cards, a basket, a copy-IP button and contact details. Deep ocean blue and black look with animated waves, bubbles, snow, 3D tilting cards and pixel-art icons, like a Tebex-style server webstore.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#060e18; --bg-2:#081320; --surface:#0c1826; --surface-2:#102031; --surface-3:#15283c;
-  --line:rgba(160,210,255,.08); --line-2:rgba(160,210,255,.14);
-  --text:#e8f2f9; --muted:#8ba2b6; --dim:#5d7488;
-  --accent:#2dd4e6; --accent-2:#1d8fe0; --accent-ink:#00161c;
-  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
-  --realm:#2dd4e6;
-  --r:16px; --r-sm:10px;
-  --shadow:0 20px 50px -20px rgba(0,0,0,.7);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;font-size:15px;line-height:1.5}
-h1,h2,h3,h4,h5,.h{font-family:Outfit,Inter,sans-serif;letter-spacing:-.01em}
+:root{color-scheme:dark;--bg:#070b14;--panel:#0f1624;--panel2:#16203a;--line:#1d2a44;--ink:#fff;--muted:#9fb0cc;--blue:#2f8cff;--blue2:#1a5fd6;--sky:#38d4ff;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-img{display:block}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-::selection{background:var(--accent);color:var(--accent-ink)}
-.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
-.muted{color:var(--muted)}
-.hidden{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+svg.px{shape-rendering:crispEdges;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:14.5px;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s,opacity .2s;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px -10px var(--accent)}
-.btn-primary:hover{background:#5ee3f0}
-.btn-realm{background:var(--realm);color:#fff;box-shadow:0 8px 24px -12px var(--realm)}
-.btn-realm:hover{filter:brightness(1.1)}
-.btn-ghost{background:var(--surface-2);border:1px solid var(--line-2)}
-.btn-ghost:hover{background:var(--surface-3)}
-.btn-lg{height:52px;padding:0 26px;font-size:15.5px;border-radius:14px}
-.btn-sm{height:36px;padding:0 14px;font-size:13.5px;border-radius:10px}
-.btn-block{width:100%}
-.btn[disabled]{opacity:.6;pointer-events:none}
-.icon-btn{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);transition:.2s}
-.icon-btn:hover{background:var(--surface-3)}
-.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+/* page glow that follows the pointer */
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,30%),rgba(47,140,255,.10),transparent 60%)}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--sky),var(--blue),#8a6bff);z-index:60;box-shadow:0 0 12px var(--sky)}
 
-/* ---------- announcement + nav ---------- */
-.announce{background:linear-gradient(90deg,#0b4a5a,#0c3554 50%,#0b4a5a);font-size:13.5px;text-align:center;padding:9px 16px;color:#cdeff6}
-.announce b{color:#fff;background:rgba(45,212,230,.18);border:1px dashed rgba(45,212,230,.6);padding:1px 8px;border-radius:6px;margin:0 3px;cursor:pointer;font-family:Outfit;letter-spacing:.04em}
-.topbar{position:sticky;top:0;z-index:50;background:rgba(6,14,24,.78);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
-.topbar .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.brand{display:flex;align-items:center;gap:11px;font-family:Outfit;font-weight:800;font-size:20px}
-.brand img{width:36px;height:36px;border-radius:50%}
-.brand span em{font-style:normal;color:var(--accent)}
-.links{display:flex;gap:4px}
-.links a{padding:8px 14px;border-radius:10px;font-weight:500;color:var(--muted);transition:.2s;font-size:14.5px}
-.links a:hover{color:var(--text);background:var(--surface)}
-.links a.on{color:var(--text);background:var(--surface-2)}
-.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-.select{position:relative}
-.select select{appearance:none;height:40px;padding:0 32px 0 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);font-weight:600;font-size:13.5px;cursor:pointer}
-.select select option{background:var(--surface)}
-.select::after{content:"\f107";font:900 12px "Font Awesome 6 Free";position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
-.cart-btn{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 14px;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px}
-.cart-btn .count{min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:rgba(0,22,28,.15);display:grid;place-items:center;font-size:13px}
-.cart-btn.bump{animation:bump .4s}
-@keyframes bump{40%{transform:scale(1.08)}}
-.menu-btn{display:none}
+/* loader */
+#load{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .7s var(--ease),visibility .7s}
+#load.done{opacity:0;visibility:hidden}
+#load img{width:120px;animation:pop 1.1s var(--ease) both, spin 2.4s linear infinite .3s}
+#load .ring{position:absolute;width:170px;height:170px;border-radius:50%;border:3px solid transparent;border-top-color:var(--sky);border-right-color:var(--blue);animation:spin 1s linear infinite}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes spin{to{rotate:360deg}}
 
-/* ---------- pages ---------- */
-.page{display:none;animation:pagein .35s ease}
-.page.show{display:block}
-@keyframes pagein{from{opacity:0;transform:translateY(8px)}}
-section{padding:72px 0}
-.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.sec-h h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.1}
-.sec-h p{color:var(--muted);max-width:440px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:110px;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#04101f 0%,#0a2350 45%,#0d3474 70%,#0a2a5c 100%)}
+.aur{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;will-change:transform}
+.a1{width:520px;height:320px;left:-120px;top:-60px;background:#1f6fe0;animation:drift1 16s ease-in-out infinite alternate}
+.a2{width:460px;height:300px;right:-120px;top:40px;background:#17c3ff;opacity:.35;animation:drift2 19s ease-in-out infinite alternate}
+.a3{width:380px;height:260px;left:38%;top:220px;background:#6b4dff;opacity:.28;animation:drift1 22s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(160px,60px) scale(1.2)}}
+@keyframes drift2{to{transform:translate(-180px,80px) scale(1.15)}}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.cubes span{position:absolute;border-radius:6px;opacity:.5;filter:blur(1.5px);will-change:transform;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(80,160,255,.25));box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}
+.bub{position:absolute;bottom:60px;border-radius:50%;border:2px solid rgba(160,220,255,.6);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(120,200,255,.08) 45%,transparent 70%);animation:rise linear infinite;will-change:transform,opacity;pointer-events:none}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-520px) scale(1.1);opacity:0}}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:120px;z-index:1;pointer-events:none}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;will-change:transform}
+.w1{animation:slide 14s linear infinite;opacity:.35}
+.w2{animation:slide 9s linear infinite reverse;opacity:.5;bottom:-8px!important}
+.w3{animation:slide 6s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(700px 400px at 78% 40%,rgba(45,212,230,.16),transparent 70%),radial-gradient(600px 400px at 0% 100%,rgba(29,143,224,.12),transparent 70%)}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%);mask:radial-gradient(ellipse at 60% 40%,#000 10%,transparent 70%)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:80px;padding-bottom:110px}
-.status{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line-2);font-size:13px;font-weight:600;margin-bottom:22px}
-.status .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
-.status.online .dot{background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:ping 2s infinite}
-@keyframes ping{to{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
-.hero h1{font-size:clamp(44px,6.5vw,78px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:18px}
-.hero h1 em{font-style:normal;background:linear-gradient(120deg,#7cf0fb,var(--accent) 40%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{font-size:17.5px;color:var(--muted);max-width:500px;margin-bottom:30px}
-.ip{display:flex;align-items:center;max-width:470px;height:58px;padding:6px 6px 6px 18px;border-radius:15px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:16px;gap:12px}
-.ip i.fa-server{color:var(--accent)}
-.ip .addr{flex:1;min-width:0}
-.ip .addr b{display:block;font-family:Outfit;font-size:17px;font-weight:700;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ip .addr small{color:var(--dim);font-size:12px}
-.ip .btn{height:46px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.hero-art{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
-.hero-art .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line-2)}
-.hero-art .ring:nth-child(2){inset:12%;border-color:rgba(45,212,230,.18)}
-.hero-art .ring:nth-child(3){inset:24%;border:1px dashed rgba(45,212,230,.28);animation:spin 40s linear infinite}
-.hero-art .ring:nth-child(3)::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-art .logo-img{position:relative;width:46%;border-radius:50%;box-shadow:0 30px 80px -20px rgba(45,212,230,.55),0 0 0 8px rgba(45,212,230,.07);animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px)}}
-.floater{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(12,24,38,.85);border:1px solid var(--line-2);backdrop-filter:blur(8px);font-size:13px;box-shadow:var(--shadow);animation:float 7s ease-in-out infinite}
-.floater i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:14px}
-.floater b{display:block;font-size:13.5px}
-.floater small{color:var(--muted);font-size:11.5px}
-.f1{top:14%;left:-4%}.f1 i{background:rgba(255,77,109,.15);color:#ff4d6d}
-.f2{bottom:16%;right:-4%;animation-delay:-3s}.f2 i{background:rgba(52,211,153,.15);color:var(--ok)}
-.hero-wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:1}
-.hero-wave svg{width:200%;height:100%;animation:wave 16s linear infinite}
-@keyframes wave{to{transform:translateX(-50%)}}
+.top{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:40px 0 30px}
+.pill{display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp .9s var(--ease) .9s forwards}
+.pill.r{justify-content:flex-end;text-align:right;animation-delay:1s}
+.circ{position:relative;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:rgba(47,140,255,.2);border:2px solid var(--blue);backdrop-filter:blur(6px);transition:transform .5s var(--ease),background .4s,box-shadow .4s}
+.circ::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sky);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.pill:hover .circ{transform:scale(1.12) rotate(-8deg);background:var(--blue);box-shadow:0 0 30px var(--blue)}
+.pill b{display:block;font-weight:800;font-size:17px;letter-spacing:.3px}
+.pill small{color:var(--sky);font-weight:600;font-size:14px}
+.logo-w{position:relative;display:grid;place-items:center;width:min(250px,38vw);aspect-ratio:1;opacity:0;animation:pop 1.2s var(--ease) .6s forwards}
+.logo-w .halo{position:absolute;inset:-14%;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(56,212,255,.55),transparent 35%,rgba(47,140,255,.5),transparent 70%);filter:blur(14px);animation:spin 7s linear infinite}
+.logo-w .rip{position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(56,212,255,.5);animation:ripple 3s var(--ease) infinite}
+.logo-w .rip:nth-of-type(3){animation-delay:1.5s}
+@keyframes ripple{from{transform:scale(.95);opacity:.9}to{transform:scale(1.45);opacity:0}}
+.logo{position:relative;width:100%;filter:drop-shadow(0 14px 30px rgba(20,120,255,.55));animation:bob 5s ease-in-out infinite;will-change:transform}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-3deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-/* ---------- realm cards ---------- */
-.realms{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.realm{--c:var(--accent);position:relative;overflow:hidden;border-radius:22px;padding:30px;min-height:260px;display:flex;flex-direction:column;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--surface)) 0%,var(--surface) 60%);border:1px solid var(--line-2);transition:transform .25s,border-color .25s,box-shadow .25s;isolation:isolate}
-.realm::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--c);filter:blur(90px);opacity:.22;z-index:-1;transition:.3s}
-.realm:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 30px 60px -30px var(--c)}
-.realm:hover::after{opacity:.35}
-.realm .big-ico{position:absolute;right:26px;bottom:18px;font-size:120px;color:var(--c);opacity:.08;z-index:-1;transition:.3s}
-.realm:hover .big-ico{opacity:.14;transform:rotate(-8deg) scale(1.05)}
-.realm .ico{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:23px;color:#fff;background:var(--c);box-shadow:0 10px 26px -8px var(--c);margin-bottom:20px}
-.realm h3{font-size:30px;font-weight:800;margin-bottom:6px}
-.realm p{color:var(--muted);max-width:360px;margin-bottom:22px}
-.realm .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.realm .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-weight:600}
-.realm .go .arrow{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;transition:.25s}
-.realm:hover .go .arrow{transform:translateX(4px)}
-.realm.lg{min-height:340px;padding:38px}
-.realm.lg h3{font-size:38px}
+.bar{position:relative;z-index:2;display:flex;align-items:stretch;background:rgba(15,22,36,.72);backdrop-filter:blur(14px);border:1px solid rgba(120,170,255,.15);border-radius:14px;overflow:hidden;min-height:124px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;animation:fadeUp 1s var(--ease) 1.1s forwards}
+.bar::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 5s ease-in-out 2.2s infinite;pointer-events:none}
+@keyframes sweep{40%,100%{transform:translateX(100%)}}
+.bar .wel{flex:1;display:flex;align-items:center;gap:18px;padding:20px 32px}
+.bar .wel img{width:56px;animation:spin 14s linear infinite}
+.bar .wel b{display:block;font-size:22px;font-weight:800;line-height:1.2;background:linear-gradient(90deg,#fff,#9fe6ff,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 4s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.bar .wel span{color:var(--sky);font-weight:600;font-size:18px}
+.side{display:flex}
+.side button{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 44px 0 64px;clip-path:polygon(48px 0,100% 0,100% 100%,0 100%);margin-left:-48px;text-align:right;line-height:1.25;transition:filter .3s,transform .4s var(--ease)}
+.side button:hover{filter:brightness(1.15)}
+.side button small{display:block;font-size:12px;font-weight:600;opacity:.9}
+.side button b{font-size:15px;font-weight:800;text-transform:uppercase}
+.bk{background:linear-gradient(135deg,#5fe0ff,#26b5f0);color:#04203d}
+.lg{background:linear-gradient(135deg,#3a95ff,#1a5fd6);padding-right:24px!important}
+.count{position:absolute;top:18px;right:20px;background:#fff;color:var(--blue2);border-radius:20px;font-size:12px;font-weight:800;padding:0 7px;transition:transform .5s cubic-bezier(.34,1.8,.5,1)}
+.count.bump{transform:scale(1.7)}
 
-/* ---------- features ---------- */
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.feature{padding:24px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
-.feature i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(45,212,230,.1);color:var(--accent);font-size:18px;margin-bottom:16px}
-.feature h4{font-size:17px;margin-bottom:6px}
-.feature p{color:var(--muted);font-size:14px}
-
-/* ---------- panels (recent / goal) ---------- */
-.panel{border-radius:var(--r);background:var(--surface);border:1px solid var(--line);padding:22px}
-.panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.panel-h h4{font-size:16px;display:flex;align-items:center;gap:9px}
-.panel-h h4 i{color:var(--accent);font-size:14px}
-.two{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
-.goal-num{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
-.goal-num b{font-family:Outfit;font-size:30px;font-weight:800}
-.bar{height:10px;border-radius:999px;background:var(--surface-3);overflow:hidden}
-.bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-2),var(--accent));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.goal-foot{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--muted)}
-.recent{display:grid;gap:4px}
-.recent-row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;transition:.2s}
-.recent-row:hover{background:var(--surface-2)}
-.recent-row img{width:36px;height:36px;border-radius:9px;image-rendering:pixelated;background:var(--surface-3)}
-.recent-row div{flex:1;min-width:0;font-size:14px}
-.recent-row div b{font-weight:600}
-.recent-row div span{color:var(--accent)}
-.recent-row small{color:var(--dim);font-size:12px;white-space:nowrap}
-.empty-s{color:var(--muted);font-size:14px;text-align:center;padding:18px 0}
-
-/* ---------- faq ---------- */
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.faq details{border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:.2s}
-.faq details[open]{border-color:var(--line-2);background:var(--surface-2)}
-.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"\2b";font:900 13px "Font Awesome 6 Free";color:var(--muted);transition:.25s;margin-top:3px}
-.faq details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
-.faq details p{padding:0 20px 18px;color:var(--muted);font-size:14.5px}
-.faq a{color:var(--accent)}
-
-/* ---------- store: picker ---------- */
-.store-hero{padding:56px 0 8px;text-align:center}
-.store-hero h1{font-size:clamp(34px,5vw,52px);font-weight:900;margin-bottom:10px}
-.store-hero p{color:var(--muted);max-width:520px;margin:0 auto}
-
-/* ---------- shop ---------- */
-.shop-head{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
-  background:radial-gradient(600px 260px at 85% 0%,color-mix(in srgb,var(--realm) 22%,transparent),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg))}
-.shop-head .wrap{display:flex;align-items:center;gap:20px;padding-top:34px;padding-bottom:30px;flex-wrap:wrap}
-.crumbs{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--dim);margin-bottom:6px}
-.crumbs a:hover{color:var(--text)}
-.shop-ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:27px;color:#fff;background:var(--realm);box-shadow:0 14px 34px -10px var(--realm)}
-.shop-head h1{font-size:34px;font-weight:800;line-height:1.1}
-.shop-head p{color:var(--muted);font-size:14.5px}
-.seg{margin-left:auto;display:inline-flex;padding:4px;border-radius:13px;background:var(--surface);border:1px solid var(--line)}
-.seg a{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted);transition:.2s}
-.seg a:hover{color:var(--text)}
-.seg a.on{background:var(--surface-3);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-2)}
-.seg a.on i{color:var(--c)}
-.shop-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;padding-top:28px;padding-bottom:80px;align-items:start}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;scrollbar-width:none}
-.tabs a{display:flex;align-items:center;gap:8px;padding:12px 16px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:.2s}
-.tabs a:hover{color:var(--text)}
-.tabs a.on{color:var(--text);border-color:var(--realm)}
-.tabs a .n{font-size:11.5px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
-.cat-note{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--realm) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--realm) 22%,transparent);font-size:13.5px;color:#cfe2ee;margin-bottom:20px}
-.cat-note i{color:var(--realm)}
-
-/* featured */
-.feat{--c:var(--realm);position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:26px;border-radius:20px;margin-bottom:22px;
-  background:linear-gradient(120deg,color-mix(in srgb,var(--c) 16%,var(--surface)),var(--surface) 70%);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
-.feat .p-ico{width:88px;height:88px;border-radius:24px;font-size:38px}
-.feat .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c);filter:brightness(1.25);margin-bottom:4px}
-.feat h3{font-size:26px;font-weight:800;margin-bottom:6px}
-.feat ul{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;color:var(--muted);font-size:13.5px}
-.feat ul li::before{content:"\f00c";font:900 10px "Font Awesome 6 Free";color:var(--c);margin-right:7px;filter:brightness(1.3)}
-.feat .side{text-align:right}
-.feat .price{font-family:Outfit;font-size:30px;font-weight:800;line-height:1;margin-bottom:12px}
-.feat .price small{font-size:13px;color:var(--muted);font-weight:500}
-
-/* product cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{--c:var(--accent);position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer}
-.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 22px 44px -24px var(--c)}
-.card-top{position:relative;height:118px;display:grid;place-items:center;
-  background:radial-gradient(160px 100px at 50% 100%,color-mix(in srgb,var(--c) 35%,transparent),transparent 70%),linear-gradient(180deg,var(--surface-2),var(--surface));border-bottom:1px solid var(--line)}
-.p-ico{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:26px;color:#fff;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 100%,#fff 8%),color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 12px 26px -10px var(--c),inset 0 1px 0 rgba(255,255,255,.3);transition:.3s}
-.card:hover .card-top .p-ico{transform:scale(1.08) rotate(-4deg)}
-.tag{position:absolute;top:12px;left:12px;height:23px;padding:0 9px;border-radius:7px;font-size:11px;font-weight:700;display:flex;align-items:center;background:var(--c);color:#fff}
-.in-cart{position:absolute;top:12px;right:12px;height:23px;padding:0 9px;border-radius:7px;font-size:11px;font-weight:700;display:flex;gap:5px;align-items:center;background:rgba(52,211,153,.15);color:var(--ok)}
-.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
-.card h4{font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.card .type{font-family:Inter;font-size:11.5px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.price-row{display:flex;align-items:baseline;gap:4px}
-.price-row b{font-family:Outfit;font-size:24px;font-weight:800}
-.price-row small{color:var(--muted);font-size:13px}
-.mini-perks{list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
-.mini-perks li{display:flex;gap:8px}
-.mini-perks li::before{content:"\f00c";font:900 10px "Font Awesome 6 Free";color:var(--c);filter:brightness(1.35);margin-top:4px}
-.mini-perks .more{color:var(--dim);font-size:12.5px}
-.mini-perks .more::before{content:none}
-.card-actions{display:flex;gap:8px;margin-top:auto}
-.card-actions .btn{flex:1;height:40px;font-size:13.5px}
-.card-actions .btn-c{background:var(--c);color:#fff}
-.card-actions .btn-c:hover{filter:brightness(1.12)}
-
-/* sidebar */
-.side{display:grid;gap:16px;position:sticky;top:88px}
-.player{display:flex;align-items:center;gap:14px}
-.player img{width:52px;height:52px;border-radius:12px;image-rendering:pixelated;background:var(--surface-3)}
-.player b{display:block;font-size:16px}
-.player small{color:var(--muted);font-size:12.5px}
-.help-box{text-align:center}
-.help-box i.big{font-size:28px;color:var(--accent);margin-bottom:10px}
-.help-box p{color:var(--muted);font-size:13.5px;margin:4px 0 14px}
-
-/* ---------- inputs ---------- */
-.field{position:relative}
-.field img,.field>i{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
-.field img{width:26px;height:26px;border-radius:6px;image-rendering:pixelated}
-.field>i{color:var(--dim)}
-.input{width:100%;height:48px;padding:0 14px 0 48px;border-radius:12px;background:var(--bg);border:1px solid var(--line-2);font-weight:500;transition:.2s}
-.input::placeholder{color:var(--dim)}
-.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(45,212,230,.12)}
-.input.err{border-color:var(--bad)}
-.row{display:flex;gap:8px}
-.row .input{flex:1}
-.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:8px}
-
-/* ---------- drawer ---------- */
-.scrim{position:fixed;inset:0;background:rgba(2,6,12,.6);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:.3s}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);z-index:71;background:var(--bg-2);border-left:1px solid var(--line-2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.3,1,.4,1);box-shadow:-30px 0 60px -20px rgba(0,0,0,.6)}
-.cart-open .scrim{opacity:1;pointer-events:auto}
-.cart-open .drawer{transform:none}
-.drawer-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
-.drawer-h h3{font-size:20px}
-.drawer-b{flex:1;overflow:auto;padding:8px 22px 20px}
-.group-lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:18px 0 6px}
-.group-lbl i{color:var(--c)}
-.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.line .p-ico{width:44px;height:44px;border-radius:12px;font-size:17px}
-.line .info{flex:1;min-width:0}
-.line .info b{display:block;font-size:15px}
-.line .info small{color:var(--muted);font-size:12.5px}
-.line .amt{text-align:right;font-weight:700;font-size:14px;min-width:64px}
-.line .rm{color:var(--dim);font-size:12px;margin-top:2px}
-.line .rm:hover{color:var(--bad)}
-.stepper{display:flex;align-items:center;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
-.stepper button{width:30px;height:100%;color:var(--muted);font-weight:700}
-.stepper button:hover{color:var(--text)}
-.stepper span{min-width:22px;text-align:center;font-weight:700;font-size:14px}
-.empty{text-align:center;padding:70px 20px;color:var(--muted)}
-.empty i{font-size:40px;color:var(--surface-3);margin-bottom:14px;display:block}
-.drawer-f{padding:18px 22px 22px;border-top:1px solid var(--line);display:grid;gap:12px;background:var(--bg)}
-.sum{display:grid;gap:6px;font-size:14px}
-.sum div{display:flex;justify-content:space-between;color:var(--muted)}
-.sum .disc{color:var(--ok)}
-.sum .tot{color:var(--text);font-weight:700;font-size:16px;padding-top:8px;border-top:1px dashed var(--line-2);margin-top:4px}
-.sum .tot b{font-family:Outfit;font-size:24px}
-.charge{font-size:12px;color:var(--dim);text-align:right;margin-top:-4px}
-.toggle{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;user-select:none;color:var(--muted)}
-.toggle input{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--surface-3);position:relative;cursor:pointer;transition:.2s;flex-shrink:0}
-.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
-.toggle input:checked{background:var(--accent)}
-.toggle input:checked::after{left:19px}
-.coupon-ok{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 14px;border-radius:12px;background:rgba(52,211,153,.1);border:1px dashed rgba(52,211,153,.5);color:var(--ok);font-weight:600;font-size:14px}
-.secure{display:flex;justify-content:center;gap:14px;color:var(--dim);font-size:12px}
-
-/* ---------- modal ---------- */
-.modal-bg{position:fixed;inset:0;z-index:80;background:rgba(2,6,12,.7);backdrop-filter:blur(4px);display:none;place-items:center;padding:16px;overflow:auto}
-.modal-bg.show{display:grid;animation:fade .2s}
-@keyframes fade{from{opacity:0}}
-.modal{position:relative;width:100%;max-width:460px;border-radius:22px;background:var(--bg-2);border:1px solid var(--line-2);overflow:hidden;animation:pop .3s cubic-bezier(.3,1.3,.5,1);box-shadow:var(--shadow)}
-@keyframes pop{from{transform:translateY(16px) scale(.97);opacity:0}}
-.modal .x{position:absolute;top:14px;right:14px;z-index:2}
-.m-top{--c:var(--accent);height:150px;display:grid;place-items:center;background:radial-gradient(240px 140px at 50% 100%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%),var(--surface);border-bottom:1px solid var(--line)}
-.m-top .p-ico{width:80px;height:80px;border-radius:22px;font-size:34px}
-.m-body{padding:24px}
-.m-body h3{font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.m-sub{color:var(--muted);font-size:14px;margin:2px 0 18px}
-.perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin-bottom:20px;font-size:14px}
-.perks li{display:flex;gap:9px}
-.perks li::before{content:"\f00c";font:900 9px "Font Awesome 6 Free";width:18px;height:18px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);filter:brightness(1.3);margin-top:1px}
-.buy-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
-.buy-row .lbl{margin:0}
-.buy-row .stepper{height:40px}
-.buy-row .stepper button{width:38px}
-.buy-total{font-family:Outfit;font-size:26px;font-weight:800;text-align:right;line-height:1}
-.buy-total small{display:block;font-family:Inter;font-size:12px;color:var(--muted);font-weight:500;margin-top:4px}
-.m-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.m-center{text-align:center;padding:34px 28px}
-.m-center .big{font-size:48px;margin-bottom:14px}
-.m-center h3{justify-content:center;margin-bottom:8px}
-.m-center p{color:var(--muted);margin-bottom:22px}
-
-/* ---------- UPI checkout ---------- */
-.m-body.upi h3{font-size:30px}
-.m-body.upi .eyebrow{margin-bottom:6px}
-.qr-wrap{display:grid;place-items:center;padding:16px;border-radius:18px;background:#fff;width:max-content;margin:0 auto 14px;box-shadow:0 20px 50px -20px rgba(45,212,230,.5)}
-.qr-wrap img,.qr-wrap canvas{display:block}
-.upi-id{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:12px;font-size:14px}
-.upi-id span{color:var(--muted);font-size:12px}
-.upi-id b{flex:1;font-family:Outfit;font-size:15px;overflow:hidden;text-overflow:ellipsis}
-.order-box{padding:14px;border-radius:14px;background:var(--surface);border:1px dashed var(--line-2);display:grid;gap:6px}
-.order-code{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 20px Outfit;letter-spacing:.04em;color:var(--accent)}
-
-/* ---------- toast ---------- */
-.toast{position:fixed;bottom:22px;left:50%;z-index:90;transform:translate(-50%,120px);display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line-2);box-shadow:var(--shadow);font-weight:600;font-size:14px;transition:transform .35s cubic-bezier(.3,1.3,.5,1);max-width:calc(100% - 32px)}
-.toast.show{transform:translate(-50%,0)}
-.toast i{color:var(--accent)}
-
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);background:var(--bg-2);padding:48px 0 28px;margin-top:20px}
-.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
-.foot p{color:var(--muted);font-size:14px;margin:14px 0 16px;max-width:320px}
-.foot h5{font-size:14px;margin-bottom:14px}
-.foot ul{list-style:none;display:grid;gap:9px;font-size:14px;color:var(--muted)}
-.foot ul a:hover{color:var(--accent)}
-.foot .socials{display:flex;gap:8px}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
-
-/* ---------- minecraft item images ---------- */
-.mc{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
-.p-ico.img{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 70%,#fff 10%) 0%,color-mix(in srgb,var(--c) 30%,transparent) 45%,transparent 75%),linear-gradient(160deg,var(--surface-3),var(--surface));
-  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 12px 30px -12px var(--c),inset 0 1px 0 rgba(255,255,255,.06)}
-.p-ico.img .mc{width:66%;height:66%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
-.card:hover .card-top .p-ico.img .mc{animation:wiggle .6s ease}
-@keyframes wiggle{30%{transform:rotate(-10deg) scale(1.1)}60%{transform:rotate(6deg) scale(1.1)}}
-.card-top .p-ico{width:76px;height:76px;border-radius:20px}
-.realm .ico.img{background:color-mix(in srgb,var(--c) 22%,var(--surface-2));border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
-.realm .ico.img .mc{width:34px;height:34px}
-.realm-items{position:absolute;right:22px;top:22px;display:flex;gap:10px;z-index:-1}
-.realm-items .mc{width:58px;height:58px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));animation:float 6s ease-in-out infinite;opacity:.95}
-.realm-items .mc:nth-child(2){animation-delay:-2s;margin-top:26px}
-.realm-items .mc:nth-child(3){animation-delay:-4s}
-.realm:hover .realm-items .mc{transform:scale(1.08)}
-.floater .mc{width:32px;height:32px;padding:4px;border-radius:9px}
-.f1 .mc{background:rgba(255,77,109,.15)}.f2 .mc{background:rgba(52,211,153,.15)}
-.orbit{position:absolute;width:44px;height:44px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
-.o1{top:6%;right:18%;animation-delay:-1s}.o2{bottom:8%;left:16%;animation-delay:-2.5s}.o3{top:46%;right:2%;animation-delay:-3.5s;width:36px;height:36px}.o4{top:40%;left:2%;width:36px;height:36px;animation-delay:-.5s}
-.grass{height:24px;background-size:24px 24px;background-repeat:repeat-x;image-rendering:pixelated;opacity:.9}
-footer{padding-top:0}
-footer .wrap{padding-top:48px}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+/* main */
+main{position:relative;z-index:1;padding:20px 0 80px;min-height:60vh}
+.view{animation:viewIn .7s var(--ease)}
+.view.out{animation:viewOut .25s ease-in forwards}
+@keyframes viewIn{from{opacity:0;transform:translateY(30px) scale(.985);filter:blur(6px)}}
+@keyframes viewOut{to{opacity:0;transform:translateY(-14px);filter:blur(4px)}}
+.crumb{display:flex;align-items:center;gap:14px;margin:0 0 24px;flex-wrap:wrap}
+.crumb button{background:var(--panel);border:1px solid var(--line);padding:10px 18px;border-radius:10px;font-weight:600;min-height:44px;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.crumb button:hover{background:var(--panel2);border-color:var(--blue);transform:translateX(-4px)}
+.crumb h1{margin:0;font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:900;background:linear-gradient(90deg,#fff 20%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;perspective:1200px}
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- responsive ---------- */
-@media (max-width:1000px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:50px;padding-bottom:90px;text-align:center}
-  .hero .lead,.ip{margin-left:auto;margin-right:auto}
-  .hero-actions{justify-content:center}
-  .hero-art{max-width:300px;order:-1}
-  .floater{display:none}
-  .features{grid-template-columns:1fr 1fr}
-  .shop-body{grid-template-columns:1fr}
-  .side{position:static;grid-template-columns:1fr 1fr}
-  .foot{grid-template-columns:1fr 1fr}
+.cat{--rx:0deg;--ry:0deg;--px:50%;--py:50%;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:250px;padding:30px 36px;border-radius:16px;background:linear-gradient(135deg,#3b9bff 0%,#1f6fe0 60%,#1550b8 100%);box-shadow:0 6px 0 #0f3f94,0 20px 40px rgba(0,0,0,.35);text-align:left;transform-style:preserve-3d}
+.cat.in{transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease),box-shadow .5s,opacity .9s var(--ease)}
+.cat.in.hov{transition:transform .12s linear,box-shadow .5s}
+.cat::before{content:"";position:absolute;left:-30%;top:-40%;width:85%;height:180%;border-radius:50%;background:rgba(255,255,255,.08)}
+.cat::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--px) var(--py),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .4s}
+.cat:hover{box-shadow:0 6px 0 #0f3f94,0 30px 60px rgba(47,140,255,.45)}
+.cat:hover::after{opacity:1}
+.cat .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.cat:hover .shine{transform:translateX(120%);transition:transform 1s var(--ease)}
+.cat .txt{position:relative;transform:translateZ(40px)}
+.cat h2{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.05;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.2)}
+.cat p{margin:8px 0 0;font-size:clamp(17px,2vw,22px);font-weight:700;color:#d8ecff;display:flex;align-items:center;gap:8px}
+.cat p::after{content:"→";transition:transform .5s var(--ease)}
+.cat:hover p::after{transform:translateX(8px)}
+.cat .art{position:relative;flex:none;width:clamp(110px,16vw,170px);transform:translateZ(70px);filter:drop-shadow(8px 14px 0 rgba(0,0,0,.25));animation:float 4s ease-in-out infinite}
+.cat:nth-child(2) .art{animation-delay:-1s}.cat:nth-child(3) .art{animation-delay:-2s}.cat:nth-child(4) .art{animation-delay:-3s}
+.cat .art>*{transition:transform .6s var(--ease)}
+.cat:hover .art>*{transform:scale(1.1) rotate(-6deg)}
+@keyframes float{50%{translate:0 -10px}}
+.cat.dark{background:linear-gradient(135deg,#1b3f86,#0b1f45);box-shadow:0 6px 0 #061230,0 20px 40px rgba(0,0,0,.35)}
+
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px}
+.box{position:relative;background:linear-gradient(180deg,var(--panel),#0b111d);border:1px solid var(--line);border-radius:16px;padding:46px 40px 40px;text-align:center;overflow:hidden}
+.box::before{content:"";position:absolute;top:0;left:50%;translate:-50% 0;width:90px;height:8px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,var(--sky),var(--blue));box-shadow:0 0 20px var(--sky)}
+.box h3{margin:0 0 18px;font-size:24px}
+.box p{margin:0;color:#cfd8e8;letter-spacing:.3px;line-height:2}
+.box a{color:var(--sky);font-weight:600}
+
+/* products */
+.prod{--px:50%;--py:50%;position:relative;overflow:hidden;display:flex;align-items:center;gap:30px;padding:34px;background:linear-gradient(160deg,var(--panel),#0b111d);border:1px solid var(--line);border-radius:16px;transition:border-color .4s,box-shadow .5s var(--ease),translate .6s var(--ease)}
+.prod::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--px) var(--py),rgba(47,140,255,.16),transparent 50%);opacity:0;transition:opacity .4s;pointer-events:none}
+.prod:hover{border-color:rgba(56,212,255,.5);box-shadow:0 20px 50px rgba(20,100,255,.22);translate:0 -5px}
+.prod:hover::before{opacity:1}
+.thumb{position:relative;flex:none;width:180px;height:180px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#1f3a6e,#0d1424 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 80%,rgba(56,212,255,.35),transparent);animation:spin 5s linear infinite;opacity:0;transition:opacity .4s}
+.prod:hover .thumb::after{opacity:1}
+.thumb::before{content:"";position:absolute;inset:2px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#1f3a6e,#0d1424 70%);z-index:1}
+.thumb>*{position:relative;z-index:2}
+.thumb svg{width:96px;height:96px;transition:transform .6s var(--ease);animation:float 3.5s ease-in-out infinite}
+.prod:hover .thumb svg{transform:scale(1.15) rotate(-8deg)}
+.thumb .tag{font:11px/1.5 "Press Start 2P",monospace;text-align:center;color:#7cd0ff;text-shadow:2px 2px 0 #0a2a6b,-1px -1px 0 #0a2a6b}
+.thumb .tag i{display:block;font-style:normal;color:#fff;font-size:9px;margin-top:4px}
+.pinfo{position:relative;flex:1}
+.pinfo h3{margin:0;font-size:24px;font-weight:800;line-height:1.2}
+.price{margin:12px 0 18px;font-weight:800;font-size:20px;color:var(--sky)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:330px}
+.btns button,.cbtn{position:relative;overflow:hidden}
+.btns button{min-height:46px;border-radius:10px;font-weight:900;font-size:18px;display:grid;place-items:center;transition:transform .4s var(--ease),filter .3s,box-shadow .4s}
+.btns button:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.btns button:active{transform:scale(.94)}
+.bi{background:#dceafe;color:var(--blue2)}
+.bc{background:linear-gradient(135deg,#3ba0ff,#1a5fd6);box-shadow:0 6px 18px rgba(47,140,255,.4)}
+.bc:hover{box-shadow:0 10px 26px rgba(47,140,255,.6)}
+.rip-fx{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rfx .7s var(--ease) forwards;pointer-events:none}
+@keyframes rfx{to{transform:scale(4);opacity:0}}
+.empty{color:var(--muted)}
+.fly{position:fixed;z-index:80;width:60px;height:60px;pointer-events:none;transition:transform .9s cubic-bezier(.5,-.3,.3,1),opacity .9s ease-in;filter:drop-shadow(0 0 12px var(--sky))}
+
+.contact{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.contact .big{font-size:clamp(18px,2.4vw,24px);font-weight:700;word-break:break-all}
+.cbtn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:10px;background:linear-gradient(135deg,#3ba0ff,#1a5fd6);font-weight:700;transition:transform .4s var(--ease),filter .3s}
+.cbtn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.cbtn.alt{background:var(--panel2);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* footer */
+footer{position:relative;background:#04070d;padding:70px 0 40px;margin-top:40px}
+footer .fw{position:absolute;left:0;right:0;top:-58px;height:60px;overflow:hidden}
+footer .fw svg{width:200%;height:100%;animation:slide 12s linear infinite}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{margin:0;color:var(--muted);font-size:14px}footer p b{color:#fff}
+.soc{display:flex;gap:12px}
+.soc a{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;box-shadow:4px 4px 0 rgba(0,0,0,.5);transition:transform .5s var(--ease),box-shadow .5s}
+.soc a:hover{transform:translateY(-6px) rotate(-6deg);box-shadow:6px 10px 0 rgba(0,0,0,.5)}
+
+/* modal + toast */
+dialog{border:1px solid rgba(120,170,255,.2);border-radius:18px;background:var(--panel);color:var(--ink);padding:0;width:min(480px,calc(100% - 32px));box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(47,140,255,.15);overflow:hidden}
+dialog[open]{animation:mIn .5s var(--ease)}
+@keyframes mIn{from{opacity:0;transform:translateY(30px) scale(.92)}}
+dialog::backdrop{background:rgba(2,6,16,.72);backdrop-filter:blur(6px)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:linear-gradient(135deg,#3ba0ff,#1a5fd6)}
+.mh h3{margin:0;font-size:20px}
+.mh button{width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%;transition:transform .4s var(--ease),background .3s}
+.mh button:hover{transform:rotate(90deg);background:rgba(255,255,255,.15)}
+.mb{padding:22px 24px 26px}
+.mb p{margin:0 0 14px;color:#cfd8e8}
+.mb label{display:block;font-weight:600;margin-bottom:8px}
+.mb input{width:100%;min-height:46px;font:16px Poppins,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:#080d18;color:#fff;transition:border-color .3s,box-shadow .3s}
+.mb input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,140,255,.2);outline:none}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);animation:fadeUp .5s var(--ease) both}
+.li small{display:block;color:var(--muted)}
+.li button{color:#ff7b8a;font-weight:600;min-height:44px;padding:0 8px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin:16px 0}
+.mb .cbtn{width:100%;justify-content:center;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 160%;background:linear-gradient(135deg,#3ba0ff,#1a5fd6);padding:12px 22px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 30px rgba(47,140,255,.4);transition:translate .6s cubic-bezier(.34,1.56,.64,1),opacity .4s;z-index:99;opacity:0;pointer-events:none}
+#toast.on{translate:-50% 0;opacity:1}
+
+@media(max-width:860px){
+ .top{grid-template-columns:1fr 1fr;padding-top:24px}.top .logo-w{grid-column:1/-1;grid-row:1;justify-self:center}
+ .bar{flex-direction:column}.side{min-height:84px}.side button{flex:1;clip-path:none;margin:0;padding:14px 18px;justify-content:center;text-align:center}
+ .grid,.info{grid-template-columns:minmax(0,1fr)}
+ .cat{min-height:190px}
 }
-@media (max-width:760px){
-  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;padding:10px 16px 16px;background:var(--bg-2);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
-  .menu-open .links{transform:none;opacity:1;pointer-events:auto}
-  .links a{padding:13px 14px}
-  .menu-btn{display:grid}
-  .topbar .wrap{gap:12px}
-  .brand span{display:none}
-  .cart-btn .lbl-t{display:none}
-  .cart-btn{padding:0 6px 0 12px}
-  .realms,.two,.faq{grid-template-columns:1fr}
-  .realm.lg{min-height:280px;padding:28px}
-  .realm.lg h3{font-size:30px}
-  .seg{margin-left:0;width:100%}
-  .seg a{flex:1;justify-content:center}
-  .feat{grid-template-columns:auto 1fr}
-  .feat .side{grid-column:1/-1;text-align:left;display:flex;align-items:center;justify-content:space-between}
-  .feat .price{margin:0}
-  .side{grid-template-columns:1fr}
-  .perks{grid-template-columns:1fr}
-  section{padding:56px 0}
+@media(max-width:520px){
+ .pill b{font-size:14px}.pill small{font-size:12px}.circ{width:50px;height:50px}
+ .prod{flex-direction:column;align-items:stretch;text-align:center;padding:24px}.thumb{margin:0 auto}.btns{margin:0 auto;width:100%}
+ .box{padding:40px 22px 30px}
 }
-@media (max-width:480px){
-  .features{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr}
-  .foot{grid-template-columns:1fr}
-  .ip .btn span{display:none}
-  .feat{padding:20px;gap:16px}
-  .feat .p-ico{width:64px;height:64px;font-size:28px;border-radius:18px}
-  .wrap{padding:0 16px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pill,.logo-w,.bar,.rv{opacity:1!important;transform:none!important}#load{display:none}}
 </style>
 </head>
 <body>
+<div id="load"><div class="ring"></div><img src="logo.png" alt=""></div>
+<div id="glow"></div><div id="prog"></div>
 
-<!-- ======================================================================
-     EDIT YOUR SERVER SETTINGS HERE
-     Ranks, keys and prices (INR) live in docs/store.json.
-====================================================================== -->
-<script>
-const CONFIG = {
-  // "discord"  = Buy copies the order details and sends the player to your Discord to finish the purchase.
-  // "upi"      = players pay by UPI QR on the site, staff deliver after checking the payment.
-  // "razorpay" = needs server.js running: automatic payment check + automatic in-game delivery.
-  mode: "discord",
-  upiId: "",                // <-- your UPI ID, e.g. "oceaniamc@okaxis" (required for "upi" mode)
-  upiName: "OceaniaMC",     // name shown in the player's UPI app
-  name: "OceaniaMC",
-  tagline: "A Minecraft network with Lifesteal and Survival. Jump in with friends and make waves.",
-  logo: "logo.png",
-  ip: "play.oceaniamc.fun",
-  bedrockPort: "19132",
-  version: "Java & Bedrock 1.21",
-  discordInvite: "https://discord.gg/X9euzfxEtW",
-  discordGuildId: "",       // optional: live Discord member count (enable Server Widget in Discord)
-  supportEmail: "oceanmc67@gmail.com",
-  // Minecraft item pictures (products.json "image": "diamond_sword" etc.)
-  itemImages: "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21/assets/minecraft/textures/item/",
-  blockImages: "https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@1.21/assets/minecraft/textures/block/",
-  announcement: 'Use code <b data-code="OCEANIA10">OCEANIA10</b> for 10% off your order!',   // "" to hide
-  currencies: {             // 1 INR = x (display only, payments are always charged in INR)
-    INR: { rate: 1,      locale: "en-IN" },
-    USD: { rate: 0.0118, locale: "en-US" },
-    EUR: { rate: 0.0102, locale: "de-DE" },
-    GBP: { rate: 0.0089, locale: "en-GB" },
-  },
-  defaultCurrency: "INR",
-};
-</script>
+<header class="hero" id="hero">
+  <div class="sky"></div>
+  <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+  <canvas id="snow"></canvas>
+  <div class="cubes" aria-hidden="true">
+    <span data-d="30" style="left:5%;top:130px;width:80px;height:80px;rotate:12deg"></span>
+    <span data-d="55" style="left:22%;top:50px;width:40px;height:40px;rotate:-10deg"></span>
+    <span data-d="25" style="right:7%;top:110px;width:100px;height:100px;rotate:-16deg"></span>
+    <span data-d="60" style="right:27%;top:36px;width:34px;height:34px;rotate:22deg"></span>
+    <span data-d="40" style="left:14%;top:330px;width:54px;height:54px;rotate:30deg"></span>
+    <span data-d="45" style="right:16%;top:340px;width:46px;height:46px;rotate:-24deg"></span>
+  </div>
+  <div id="bubbles" aria-hidden="true"></div>
 
-<div class="announce" id="announce"></div>
-
-<header class="topbar" id="topbar">
   <div class="wrap">
-    <a href="#/" class="brand"><img src="logo.png" alt=""><span>Oceania<em>MC</em></span></a>
-    <nav class="links" id="links">
-      <a href="#/" data-r="home">Home</a>
-      <a href="#/store" data-r="store">Store</a>
-      <a href="#/store/lifesteal" data-r="lifesteal">Lifesteal</a>
-      <a href="#/store/survival" data-r="survival">Survival</a>
-      <a href="#/help" data-r="help">Help</a>
-    </nav>
-    <div class="top-right">
-      <label class="select" title="Currency"><select id="curSel" aria-label="Currency"></select></label>
-      <button class="cart-btn" id="cartBtn" onclick="openCart()"><i class="fa-solid fa-bag-shopping"></i><span class="lbl-t" id="cartBtnTotal">Cart</span><span class="count" id="cartCount">0</span></button>
-      <button class="icon-btn menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i class="fa-solid fa-bars"></i></button>
+    <div class="top">
+      <button class="pill" id="copyIp" aria-label="Copy server IP play.oceaniamc.fun">
+        <span class="circ"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l18 10L2 22z" fill="#fff"/></svg></span>
+        <span style="text-align:left"><b>PLAY.OCEANIAMC.FUN</b><small>Copy IP</small></span>
+      </button>
+      <a class="logo-w" id="logoW" href="#" aria-label="OceaniaMC store home"><div class="halo"></div><div class="rip"></div><div class="rip"></div><img class="logo" id="logo" src="logo.png" alt="OceaniaMC logo"></a>
+      <a class="pill r" href="https://discord.gg/X9euzfxEtW" target="_blank" rel="noopener">
+        <span><b>DISCORD SERVER</b><small>Join Now</small></span>
+        <span class="circ"><svg width="28" height="22" viewBox="0 0 127 96"><path fill="#fff" d="M107.7 8.1A105 105 0 0 0 81.5 0a72 72 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72 72 0 0 0 45.6 0a105.9 105.9 0 0 0-26.3 8.1C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.7 96a77.7 77.7 0 0 0 6.9-11.1 68.4 68.4 0 0 1-10.9-5.2l2.7-2.1a75.6 75.6 0 0 0 64.3 0l2.7 2.1a68.7 68.7 0 0 1-10.9 5.2 77 77 0 0 0 6.9 11.1 105.3 105.3 0 0 0 32.2-16.2c2.6-27.3-4.5-51.1-18.9-72.1ZM42.5 65.7c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8S54 46 53.9 53s-5 12.7-11.4 12.7Zm42 0c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8S96 46 95.9 53s-5 12.7-11.4 12.7Z"/></svg></span>
+      </a>
     </div>
+
+    <div class="bar">
+      <div class="wel">
+        <img src="logo.png" alt="">
+        <div><b>OceaniaMC</b><span>Welcome to our store!</span></div>
+      </div>
+      <div class="side">
+        <button class="bk" id="openBasket"><span><small>Check your new</small><b>Basket</b></span><span class="count" id="count">0</span></button>
+        <button class="lg" id="openLogin"><span><small id="loginHint">Click to login</small><b id="ign">None</b></span><span id="head"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#2f8cff" d="M0 60 C 240 0 480 120 720 60 S 1200 0 1440 60 S 1920 120 2160 60 S 2640 0 2880 60 V120 H0Z"/></svg>
+    <svg class="w2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#38d4ff" d="M0 70 C 180 30 540 110 720 70 S 1260 30 1440 70 S 1980 110 2160 70 S 2700 30 2880 70 V120 H0Z"/></svg>
+    <svg class="w3" viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#070b14" d="M0 85 C 360 55 360 115 720 85 S 1080 55 1440 85 S 1800 115 2160 85 S 2520 55 2880 85 V120 H0Z"/></svg>
   </div>
 </header>
 
-<main>
-<!-- ================= HOME ================= -->
-<div class="page" id="page-home">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking server…</span></div>
-        <h1>Welcome to <em>OceaniaMC</em></h1>
-        <p class="lead" id="tagline"></p>
-        <div class="ip">
-          <i class="fa-solid fa-server"></i>
-          <div class="addr"><b id="ipText"></b><small id="ipSub"></small></div>
-          <button class="btn btn-primary" onclick="copyIP()"><i class="fa-regular fa-copy"></i><span>Copy IP</span></button>
-        </div>
-        <div class="hero-actions">
-          <a href="#/store" class="btn btn-lg btn-ghost"><i class="fa-solid fa-store"></i> Visit store</a>
-          <a class="btn btn-lg btn-ghost" id="heroDiscord" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> <span id="discordLbl">Discord</span></a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-        <img class="logo-img" src="logo.png" alt="OceaniaMC logo">
-        <img class="mc orbit o1" data-item="heart_of_the_sea" alt="">
-        <img class="mc orbit o2" data-item="trident" alt="">
-        <img class="mc orbit o3" data-item="nautilus_shell" alt="">
-        <img class="mc orbit o4" data-item="prismarine_shard" alt="">
-        <a href="#/store/lifesteal" class="floater f1"><img class="mc" data-item="totem_of_undying" alt=""><div><b>Lifesteal</b><small>Steal hearts</small></div></a>
-        <a href="#/store/survival" class="floater f2"><img class="mc" data-item="diamond_pickaxe" alt=""><div><b>Survival</b><small>Build &amp; thrive</small></div></a>
-      </div>
-    </div>
-    <div class="hero-wave"><svg viewBox="0 0 2880 70" preserveAspectRatio="none"><path fill="#060e18" d="M0 40 C240 10 480 70 720 40 S1200 10 1440 40 S1920 70 2160 40 S2640 10 2880 40 V70 H0Z"/></svg></div>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-h rv"><div><div class="eyebrow">Store</div><h2>Pick your realm</h2></div><p>Each game mode has its own ranks and crate keys. Choose where you play.</p></div>
-      <div class="realms" id="homeRealms"></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="features">
-        <div class="feature rv"><i class="fa-solid fa-bolt"></i><h4>Fast delivery</h4><p>Your perks are given in-game soon after your payment is confirmed.</p></div>
-        <div class="feature rv"><i class="fa-solid fa-mobile-screen-button"></i><h4>Pay with UPI</h4><p>GPay, PhonePe, Paytm, cards and netbanking all work.</p></div>
-        <div class="feature rv"><i class="fa-solid fa-shield-halved"></i><h4>Safe payments</h4><p>Pay from your own UPI app. We never see your UPI PIN or bank details.</p></div>
-        <div class="feature rv"><i class="fa-solid fa-gift"></i><h4>Gift a friend</h4><p>Buy any rank or key for another player in one click.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap two">
-      <div class="panel rv"><div class="panel-h"><h4><i class="fa-solid fa-clock-rotate-left"></i> Recent supporters</h4></div><div class="recent" id="recentHome"></div></div>
-      <div class="panel rv" id="goalHome"></div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= STORE PICKER ================= -->
-<div class="page" id="page-store">
-  <div class="store-hero wrap">
-    <div class="eyebrow">OceaniaMC Store</div>
-    <h1>Where do you play?</h1>
-    <p>Pick a realm to see its ranks and crate keys. Your cart works across both.</p>
-  </div>
-  <section style="padding-top:36px">
-    <div class="wrap"><div class="realms" id="storeRealms"></div></div>
-  </section>
-</div>
-
-<!-- ================= SHOP ================= -->
-<div class="page" id="page-shop">
-  <div class="shop-head">
-    <div class="wrap">
-      <div class="shop-ico" id="shopIco"></div>
-      <div>
-        <div class="crumbs"><a href="#/store">Store</a><i class="fa-solid fa-chevron-right" style="font-size:9px"></i><span id="shopCrumb"></span></div>
-        <h1 id="shopName"></h1>
-        <p id="shopTag"></p>
-      </div>
-      <div class="seg" id="shopSeg"></div>
-    </div>
-  </div>
-  <div class="wrap shop-body">
-    <div>
-      <div class="tabs" id="catTabs"></div>
-      <div id="catNote"></div>
-      <div id="featured"></div>
-      <div class="grid" id="grid"></div>
-    </div>
-    <aside class="side">
-      <div class="panel">
-        <div class="player">
-          <img id="sideHead" alt="">
-          <div style="flex:1;min-width:0"><b id="sideName">Guest</b><small id="sideSub">Set your username to checkout faster</small></div>
-          <button class="btn btn-sm btn-ghost" onclick="openAccount()" id="sideBtn">Set</button>
-        </div>
-      </div>
-      <div class="panel" id="goalShop"></div>
-      <div class="panel"><div class="panel-h"><h4><i class="fa-solid fa-clock-rotate-left"></i> Recent supporters</h4></div><div class="recent" id="recentShop"></div></div>
-      <div class="panel help-box">
-        <i class="fa-solid fa-headset big"></i>
-        <h4>Need help?</h4>
-        <p>Didn't receive something? Our team replies within 48 hours.</p>
-        <a class="btn btn-ghost btn-block btn-sm" id="sideDiscord" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Open a ticket</a>
-      </div>
-    </aside>
-  </div>
-</div>
-
-<!-- ================= HELP ================= -->
-<div class="page" id="page-help">
-  <div class="store-hero wrap"><div class="eyebrow">Help centre</div><h1>Questions &amp; answers</h1><p>Everything you need to know about buying on OceaniaMC.</p></div>
-  <section style="padding-top:36px">
-    <div class="wrap">
-      <div class="faq" id="faq">
-        <details open><summary>How fast will I receive my purchase?</summary><p>Usually within a few minutes of staff confirming your payment. Open a Discord ticket with your order code and screenshot to speed it up.</p></details>
-        <details><summary>How do monthly ranks work?</summary><p>Survival ranks last 30 days per month you buy. Buying again adds more time on top of what you have left, so you never lose days.</p></details>
-        <details><summary>Which currency am I charged in?</summary><p>All payments are in Indian Rupees (INR). Other currencies are shown as estimates so you know roughly what you're paying.</p></details>
-        <details><summary>Can I buy for a friend?</summary><p>Yes! Turn on "Gift to a friend" in the cart and enter their Minecraft username.</p></details>
-        <details><summary>Do I need to be online?</summary><p>Ranks apply even when you're offline. For crate keys we recommend being online, depending on the crate plugin.</p></details>
-        <details><summary>Can I get a refund?</summary><p>All purchases are final. Charging back a payment results in a permanent ban. If something went wrong, contact us and we'll sort it out.</p></details>
-        <details><summary>I paid but didn't get my items</summary><p>Open a ticket on our <a class="dlink" target="_blank" rel="noopener">Discord</a> with your payment ID and username, or email <a class="mlink"></a>.</p></details>
-        <details><summary>Is it safe to pay here?</summary><p>You pay with your own UPI app (GPay, PhonePe, Paytm…). We never see your UPI PIN, card or bank details.</p></details>
-      </div>
-    </div>
-  </section>
-</div>
-</main>
+<main class="wrap" id="view" tabindex="-1"></main>
 
 <footer>
-  <div class="grass" id="grass"></div>
+  <div class="fw" aria-hidden="true"><svg viewBox="0 0 2880 60" preserveAspectRatio="none"><path fill="#04070d" d="M0 30 C 360 0 360 60 720 30 S 1080 0 1440 30 S 1800 60 2160 30 S 2520 0 2880 30 V60 H0Z"/></svg></div>
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a href="#/" class="brand"><img src="logo.png" alt=""><span>Oceania<em>MC</em></span></a>
-        <p id="footTag"></p>
-        <div class="socials">
-          <a class="icon-btn dlink" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
-          <button class="icon-btn" onclick="copyIP()" aria-label="Copy IP"><i class="fa-solid fa-server"></i></button>
-          <a class="icon-btn mlink-i" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-        </div>
-      </div>
-      <div><h5>Store</h5><ul><li><a href="#/store/lifesteal">Lifesteal</a></li><li><a href="#/store/survival">Survival</a></li><li><a href="#/store/lifesteal/keys">Crate keys</a></li></ul></div>
-      <div><h5>Server</h5><ul><li><a href="#" onclick="copyIP();return false" id="footIp"></a></li><li id="footBedrock"></li><li id="footVer"></li></ul></div>
-      <div><h5>Support</h5><ul><li><a href="#/help">FAQ</a></li><li><a class="dlink" target="_blank" rel="noopener">Discord tickets</a></li><li><a class="mlink"></a></li></ul></div>
+    <div>
+      <p><b>OceaniaMC</b> All Rights Reserved.</p>
+      <p>We are not affiliated with Mojang, Minecraft or Microsoft.</p>
     </div>
-    <div class="legal"><span id="copy"></span><span>Not affiliated with Mojang AB or Microsoft.</span></div>
+    <div class="soc">
+      <a href="mailto:oceanmc67@gmail.com" style="background:#e5484d" aria-label="Email oceanmc67@gmail.com"><svg width="24" height="18" viewBox="0 0 24 18"><rect x="1" y="1" width="22" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M2 2l10 8 10-8" fill="none" stroke="#fff" stroke-width="2"/></svg></a>
+      <a href="https://discord.gg/X9euzfxEtW" target="_blank" rel="noopener" style="background:#5865f2" aria-label="Discord"><svg width="26" height="20" viewBox="0 0 127 96"><path fill="#fff" d="M107.7 8.1A105 105 0 0 0 81.5 0a72 72 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72 72 0 0 0 45.6 0a105.9 105.9 0 0 0-26.3 8.1C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.7 96a77.7 77.7 0 0 0 6.9-11.1 68.4 68.4 0 0 1-10.9-5.2l2.7-2.1a75.6 75.6 0 0 0 64.3 0l2.7 2.1a68.7 68.7 0 0 1-10.9 5.2 77 77 0 0 0 6.9 11.1 105.3 105.3 0 0 0 32.2-16.2c2.6-27.3-4.5-51.1-18.9-72.1ZM42.5 65.7c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8S54 46 53.9 53s-5 12.7-11.4 12.7Zm42 0c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8S96 46 95.9 53s-5 12.7-11.4 12.7Z"/></svg></a>
+    </div>
   </div>
 </footer>
 
-<!-- CART -->
-<div class="scrim" onclick="closeCart()"></div>
-<aside class="drawer" aria-label="Cart">
-  <div class="drawer-h"><h3>Your cart</h3><button class="icon-btn" onclick="closeCart()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="drawer-b" id="cartBody"></div>
-  <div class="drawer-f" id="cartFoot">
-    <div id="couponBox"></div>
-    <div>
-      <label class="toggle"><input type="checkbox" id="giftT" onchange="renderCheckoutUser()"> <span>Gift to a friend</span></label>
-    </div>
-    <div>
-      <label class="lbl" id="ignLbl" for="ign">Your Minecraft username</label>
-      <div class="field"><img id="ignHead" alt=""><input class="input" id="ign" maxlength="16" autocomplete="off" placeholder="e.g. Notch" oninput="onIgnInput()"></div>
-    </div>
-    <div class="sum" id="sum"></div>
-    <button class="btn btn-primary btn-lg btn-block" id="payBtn" onclick="checkout()"><i class="fa-solid fa-lock"></i> <span>Pay securely</span></button>
-    <div class="secure" id="secureLine"><span><i class="fa-solid fa-shield-halved"></i> Razorpay</span><span>UPI</span><span>Cards</span><span>Netbanking</span></div>
-  </div>
-</aside>
+<dialog id="dlg"><div class="mh"><h3 id="dlgT"></h3><button id="dlgX" aria-label="Close">&times;</button></div><div class="mb" id="dlgB"></div></dialog>
+<div id="toast" role="status"></div>
 
-<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBox"></div></div>
-<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span></span></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>if(CONFIG.mode!=="upi") document.write('<script src="https://checkout.razorpay.com/v1/checkout.js"><\/script>');</script>
 <script>
-/* ================= helpers & state ================= */
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const IGN_RE = /^[A-Za-z0-9_.]{3,16}$/;
-const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ls = {
-  get(k,d){ try{ const v=localStorage.getItem("omc_"+k); return v?JSON.parse(v):d }catch{ return d } },
-  set(k,v){ try{ localStorage.setItem("omc_"+k,JSON.stringify(v)) }catch{} }
+{
+const DISCORD='https://discord.gg/X9euzfxEtW', EMAIL='oceanmc67@gmail.com', IP='play.oceaniamc.fun';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+const $=id=>document.getElementById(id);
+
+/* ---------- pixel art ---------- */
+const S={
+key:["..KKKKK................",".KLLLLLK...............","KLLKKKLLK..............","KLK...KLKKKKKKKKKKKKKK.","KLK...KLLLLLLLLLLLLLLLK","KDK...KDDDDDDDDDDDDDDDK","KDDKKKDDKKKKKDDKKDDKKK.",".KDDDDDK....KDDKKDDK...","..KKKKK.....KKKKKKKK..."],
+crown:["K......KK......K","KK....KYYK....KK","KYK..KYYYYK..KYK","KYYKKYYYYYYKKYYK","KYYYYYYYYYYYYYYK","KYYRRYYBBYYRRYYK","KYYRRYYBBYYRRYYK","KYYYYYYYYYYYYYYK","KDDDDDDDDDDDDDDK","KKKKKKKKKKKKKKKK"],
+hammer:["KKKKKKKK........","KLLLLLLK........","KLLLLLLKKKKKKKKK","KLLLLLLKBBBBBBBK","KDDDDDDKBBBBBBBK","KDDDDDDKKKKKKKKK","KDDDDDDK........","KKKKKKKK........"],
+mail:["KKKKKKKKKKKKKKKK","KLKLLLLLLLLLLKLK","KLLKLLLLLLLLKLLK","KLLLKLLLLLLKLLLK","KLLLLKLLLLKLLLLK","KLLLLLKKKKLLLLLK","KLLLLKLLLLKLLLLK","KLLLKLLLLLLKLLLK","KLLKLLLLLLLLKLLK","KLKLLLLLLLLLLKLK","KDDDDDDDDDDDDDDK","KKKKKKKKKKKKKKKK"],
+chest:[".KKKKKKKKKKKKKK.","KBBBBBBBBBBBBBBK","KBLLLLLLLLLLLLBK","KBLLLLLLLLLLLLBK","KBBBBBBBBBBBBBBK","KKKKKKKGGKKKKKKK","KDDDDDDGGDDDDDDK","KBBBBBBKKBBBBBBK","KBLLLLLLLLLLLLBK","KBLLLLLLLLLLLLBK","KBLLLLLLLLLLLLBK","KBBBBBBBBBBBBBBK","KKKKKKKKKKKKKKKK"],
+bolt:["......KKKKK",".....KYYYK.","....KYYYK..","...KYYYK...","..KYYYYKKK.",".KYYYYYYYK.",".KKKKYYYK..","....KYYK...","...KYYK....","..KYK......","..KK......."],
+mace:["..K.K.K..........",".KKLLLKK.........","KLLLLLLLK........","KLLDLLLLKKKKKKKKK","KLLLLLLDKBBBBBBBK","KLLLDDDDKKKKKKKKK","KDDDDDDDK........",".KKDDDKK.........","..K.K.K.........."],
+hat:[".......KK.....","......KPPK....",".....KPPPK....",".....KPPPPK...","....KPPYPPK...","....KPPPPPPK..","...KPPPPPPPK..","...KPYYYYYPPK.","KKKKKKKKKKKKKK","KPPPPPPPPPPPPK","KKKKKKKKKKKKKK"],
+heart:[".KKK...KKK.","KRRRK.KRRRK","KRWRRKRRRRK","KRRRRRRRRRK",".KRRRRRRRK.","..KRRRRRK..","...KRRRK...","....KRK....",".....K....."],
+pick:["...KKKKKK.......","..KLLLLLLKK.....",".KLKKKKKLLLK....",".KK....KBLLLK...","........KBKLLK..",".......KBK.KLK..","......KBK...KK..",".....KBK........","....KBK.........","...KBK..........","..KBK...........",".KBK............",".KK............."],
+head:["KKKKKKKK","KHHHHHHK","KHSSSSHK","KSSSSSSK","KSWBSWBK","KSSSSSSK","KSSNNSSK","KKKKKKKK"]
 };
-const head = (n,s=64) => `https://mc-heads.net/avatar/${encodeURIComponent(IGN_RE.test(n||"")?n:"MHF_Steve")}/${s}`;
-const MAX = { rank:1, monthly:12, key:20 };
-const TYPE_LABEL = { rank:"Lifetime", monthly:"Monthly", key:"Crate key" };
+const P=o=>Object.assign({K:'#0b1530'},o);
+const gold=P({L:'#ffe680',D:'#e0a722',Y:'#ffd23f',R:'#e8394c',B:'#38c8ff'});
+function px(name,pal,cls=''){
+  const rows=S[name],w=Math.max(...rows.map(r=>r.length)),h=rows.length;let r='';
+  rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let n=1;while(row[x+n]===c)n++;if(c!=='.'&&pal[c])r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[c]}"/>`;x+=n}});
+  return `<svg class="px ${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${r}</svg>`;
+}
+const crownPal=(Y,D,R,B)=>P({Y,D,R,B});
+const keyPal=(L,D)=>P({L,D});
+const KEYS=[['Matrix Key',70,'key',keyPal('#7dff9a','#1fb34a')],['Special Key',120,'key',keyPal('#d6a8ff','#8a3dff')],['Monthly Key',180,'key',keyPal('#ffe680','#e0a722')]];
 
-let SHOPS = [], ITEMS = {}, COUPONS = [];
-const DISCORD = CONFIG.mode === "discord";
-const UPI = CONFIG.mode === "upi" || DISCORD;   // both run without server.js (GitHub Pages)
-let currency = ls.get("cur", CONFIG.defaultCurrency); if(!CONFIG.currencies[currency]) currency = CONFIG.defaultCurrency;
-let cart = ls.get("cart", {});          // { id: qty }
-let user = ls.get("ign", "");
-let coupon = ls.get("coupon", null);    // { code, percent }
-let stats = { recent:[], goal:null };
-let route = { page:"home" };
+/* ---------- catalogue ---------- */
+const CAT={
+ 'ranks-lifesteal':{title:'Lifesteal Ranks',mode:'Lifesteal',items:[
+  ['Premium Rank',99,'crown',crownPal('#ffd23f','#e0a722','#e8394c','#38c8ff')],
+  ['Ocean Kit',170,'chest',P({B:'#1f6fe0',L:'#5fb6ff',D:'#0d3f8f',G:'#ffd23f'})],
+  ['Coconut Rank',140,'crown',crownPal('#a0683a','#6b3f1d','#f3efe2','#7cd65b')],
+  ['Turtle Rank',150,'crown',crownPal('#5cc95c','#2e8a3a','#a7f0a0','#1f6fe0')],
+  ['Wood+ Rank',120,'crown',crownPal('#c8955a','#8a5a2b','#ffd23f','#5cc95c')],
+  ['Booster Rank',40,'bolt',P({Y:'#ff7ad9'})],
+  ['Mace Rank',170,'mace',P({L:'#d7dde8',D:'#8a93a6',B:'#8a5a2b'})]
+ ]},
+ 'ranks-survival':{title:'Survival Ranks',mode:'Survival',items:[
+  ['Titan',40,'crown',crownPal('#9fb4cc','#5f7590','#38c8ff','#e8394c')],
+  ['King',80,'crown',crownPal('#ffd23f','#e0a722','#e8394c','#38c8ff')],
+  ['Static',120,'bolt',P({Y:'#38c8ff'})],
+  ['Wizard',220,'hat',P({P:'#7b4dff',Y:'#ffd23f'})]
+ ]},
+ 'keys-lifesteal':{title:'Lifesteal Keys',mode:'Lifesteal',items:KEYS},
+ 'keys-survival':{title:'Survival Keys',mode:'Survival',items:KEYS},
+ 'punishments':{title:'Punishments',mode:'All modes',items:[['Unban',200,'hammer',P({L:'#d7dde8',D:'#8a93a6',B:'#a0683a'})]]}
+};
 
-function fmt(inr){
-  const c = CONFIG.currencies[currency];
-  return new Intl.NumberFormat(c.locale,{style:"currency",currency,maximumFractionDigits:currency==="INR"?0:2}).format(inr*c.rate);
-}
-const inr = n => "₹" + Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
-function ago(iso){
-  const s = (Date.now()-new Date(iso))/1000;
-  if(!(s>=0)) return "";
-  if(s<60) return "just now"; if(s<3600) return Math.floor(s/60)+"m ago"; if(s<86400) return Math.floor(s/3600)+"h ago"; return Math.floor(s/86400)+"d ago";
-}
-function mcSrc(name){ return /^(https?:)?\/\//.test(name) || name.includes("/") ? name : CONFIG.itemImages + name + ".png"; }
-function mcImg(name,cls=""){ return `<img class="mc ${cls}" src="${esc(mcSrc(name))}" alt="" loading="lazy">`; }
-// product tile: real item picture when "image" is set, icon otherwise (or if the picture fails to load)
-function ico(p,extra=""){
-  return p.image
-    ? `<div class="p-ico img" style="--c:${p.color}" ${extra}><img class="mc" src="${esc(mcSrc(p.image))}" alt="${esc(p.name)}" loading="lazy" onerror="this.parentNode.classList.remove('img');this.outerHTML='<i class=&quot;fa-solid ${p.icon}&quot;></i>'"></div>`
-    : `<div class="p-ico" style="--c:${p.color}" ${extra}><i class="fa-solid ${p.icon}"></i></div>`;
-}
-function priceSuffix(p){ return p.type==="monthly" ? "/ month" : p.type==="key" ? "/ key" : "lifetime"; }
+/* ---------- views ---------- */
+const v=$('view');
+const inr=n=>'₹'+n+' INR';
+const card=(href,title,sub,art,dark)=>`<a class="cat rv${dark?' dark':''}" href="#${href}"><div class="shine"></div><div class="txt"><h2>${title}</h2><p>${sub}</p></div><div class="art"><div>${art}</div></div></a>`;
+const keyArt=`<div style="position:relative">${px('key',keyPal('#7cc3ff','#1f6fe0'))}<div style="position:absolute;inset:0;transform:translate(10%,-30%) rotate(-25deg)">${px('key',gold)}</div></div>`;
+const back=(to,t)=>`<div class="crumb"><button data-go="${to}">&larr; Back</button><h1>${t}</h1></div>`;
 
-/* ================= data ================= */
-async function loadProducts(){
-  const d = await (await fetch(UPI ? "store.json" : "/api/products", { cache:"no-cache" })).json();
-  SHOPS = d.shops; ITEMS = {}; COUPONS = d.coupons || [];
-  for(const s of SHOPS) for(const c of s.categories) for(const it of c.items) ITEMS[it.id] = { ...it, shop:s, cat:c };
-  for(const id of Object.keys(cart)) if(!ITEMS[id]) delete cart[id];
+function home(){
+  return `<div class="grid">
+  ${card('keys','Keys','Click to view',keyArt)}
+  ${card('ranks','Ranks','Click to view',px('crown',gold))}
+  ${card('reach-us','Reach us','Click to view',px('mail',P({L:'#eaf4ff',D:'#9cc4f2'})))}
+  ${card('punishments','Punishments','Click to view',`<div style="transform:rotate(-40deg)">${px('hammer',P({L:'#d7dde8',D:'#8a93a6',B:'#a0683a'}))}</div>`)}
+  </div>
+  <div class="info">
+   <div class="box rv"><h3>Information</h3><p>We work hard to keep OceaniaMC online and to keep adding new features. Every purchase in our store directly supports the server and our team, and helps keep the waves rolling for the months and years ahead.</p></div>
+   <div class="box rv"><h3>Need help?</h3><p>Orders are completed through our team. Add items to your basket, then open a ticket in our <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a> or email us at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></div>
+  </div>`;
 }
-async function loadStats(){
-  if(UPI) return;   // recent supporters + goal need server.js
-  try{ stats = await (await fetch("/api/stats")).json(); }catch{}
-  renderRecent(); renderGoal();
+function chooser(kind){
+  const K=kind==='ranks'?'Ranks':'Keys';
+  const sv=kind==='ranks'?px('pick',P({L:'#7cf0ff',B:'#8a5a2b'})):`<div style="transform:rotate(-30deg)">${px('key',keyPal('#7cf0ff','#1fa2c9'))}</div>`;
+  return back('',K)+`<div class="grid">
+   ${card(kind+'-survival','Survival '+K,'Click to view',sv)}
+   ${card(kind+'-lifesteal','Lifesteal '+K,'Click to view',px('heart',P({R:'#ff3b5c',W:'#ffd0d8'})),true)}
+  </div>`;
 }
-async function loadServer(){
-  try{
-    const d = await (await fetch(`https://api.mcsrvstat.us/3/${CONFIG.ip}`)).json();
-    $("#status").classList.toggle("online", !!d.online);
-    $("#statusText").textContent = d.online ? `${d.players.online.toLocaleString()} players online now` : "Server offline";
-  }catch{ $("#statusText").textContent = "Join us today"; }
-  if(CONFIG.discordGuildId){
-    try{ const d = await (await fetch(`https://discord.com/api/guilds/${CONFIG.discordGuildId}/widget.json`)).json();
-      if(d.presence_count!=null) $("#discordLbl").textContent = `${d.presence_count.toLocaleString()} online`; }catch{}
-  }
-}
-
-/* ================= static bits ================= */
-function initStatic(){
-  if(CONFIG.announcement){ $("#announce").innerHTML = CONFIG.announcement; $("#announce b[data-code]")?.addEventListener("click",e=>applyCoupon(e.target.dataset.code,true)); }
-  else $("#announce").remove();
-  $("#tagline").textContent = CONFIG.tagline; $("#footTag").textContent = CONFIG.tagline;
-  $("#ipText").textContent = CONFIG.ip; $("#ipSub").textContent = `${CONFIG.version} · Bedrock port ${CONFIG.bedrockPort}`;
-  $("#footIp").textContent = CONFIG.ip; $("#footBedrock").textContent = "Bedrock port " + CONFIG.bedrockPort; $("#footVer").textContent = CONFIG.version;
-  ["#heroDiscord","#sideDiscord"].forEach(s=>$(s).href = CONFIG.discordInvite);
-  $$(".dlink").forEach(a=>a.href = CONFIG.discordInvite);
-  $$(".mlink").forEach(a=>{ a.href="mailto:"+CONFIG.supportEmail; a.textContent=CONFIG.supportEmail; });
-  $$(".mlink-i").forEach(a=>a.href="mailto:"+CONFIG.supportEmail);
-  $("#copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}. All rights reserved.`;
-  if(UPI){
-    $("#secureLine").innerHTML = DISCORD
-      ? `<span><i class="fa-brands fa-discord"></i> Your order is completed in our Discord</span>`
-      : `<span><i class="fa-solid fa-qrcode"></i> UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span>`;
-    $("#recentHome").closest("section").classList.add("hidden");
-    $("#recentShop").closest(".panel").classList.add("hidden");
-    $("#goalShop").classList.add("hidden");
-  }
-  $$("img[data-item]").forEach(i=>{ i.src = mcSrc(i.dataset.item); i.onerror = () => i.remove(); });
-  $("#grass").style.backgroundImage = `url("${CONFIG.blockImages}grass_block_side.png")`;
-  const sel = $("#curSel");
-  sel.innerHTML = Object.keys(CONFIG.currencies).map(c=>`<option value="${c}">${c}</option>`).join("");
-  sel.value = currency;
-  sel.onchange = () => { currency = sel.value; ls.set("cur",currency); renderAll(); toast(`Showing prices in ${currency}`); };
-  renderUser();
-}
-
-/* ================= realm cards ================= */
-function realmCard(s,lg){
-  const items = s.categories.flatMap(c=>c.items);
-  const from = Math.min(...items.map(i=>i.price));
-  return `<a href="#/store/${s.id}" class="realm rv ${lg?"lg":""}" style="--c:${s.color}">
-    ${s.images?.length ? `<div class="realm-items">${s.images.slice(0,3).map(n=>mcImg(n)).join("")}</div>` : `<i class="fa-solid ${s.icon} big-ico"></i>`}
-    <div class="ico ${s.images?.length?"img":""}">${s.images?.length ? mcImg(s.images[0]) : `<i class="fa-solid ${s.icon}"></i>`}</div>
-    <h3>${esc(s.name)}</h3>
-    <p>${esc(s.tagline)}</p>
-    <div class="meta">${s.categories.map(c=>`<span class="chip"><i class="fa-solid ${c.icon}"></i> ${c.items.length} ${esc(c.name.toLowerCase())}</span>`).join("")}</div>
-    <div class="go"><span>From <b>${fmt(from)}</b></span><span class="arrow"><i class="fa-solid fa-arrow-right"></i></span></div>
-  </a>`;
-}
-
-/* ================= shop ================= */
-function cardHTML(p){
-  const perks = p.perks.slice(0,3), more = p.perks.length-3;
-  return `<article class="card rv" style="--c:${p.color}" onclick="openProduct('${p.id}')" tabindex="0" onkeydown="if(event.key==='Enter')openProduct('${p.id}')">
-    <div class="card-top">
-      ${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}
-      ${cart[p.id]?`<span class="in-cart"><i class="fa-solid fa-check"></i> ${p.type==="rank"?"In cart":"×"+cart[p.id]}</span>`:""}
-      ${ico(p)}
+const cart=`<svg width="22" height="20" viewBox="0 0 24 22"><path fill="#fff" d="M0 1h4l1 3h18l-3 9H7l-1 2h15v2H3l3-5L2 3H0z"/><circle cx="7" cy="20" r="2" fill="#fff"/><circle cx="18" cy="20" r="2" fill="#fff"/></svg>`;
+function list(id){
+  const c=CAT[id],parent=id.startsWith('ranks')?'ranks':id.startsWith('keys')?'keys':'';
+  return back(parent,c.title)+`<div class="grid">`+c.items.map(([n,p,s,pal],i)=>`
+   <div class="prod rv">
+    <div class="thumb">${px(s,pal)}<div class="tag">${n.replace(/ Rank$/,'').toUpperCase()}<i>${c.mode.toUpperCase()}</i></div></div>
+    <div class="pinfo"><h3>${n}</h3><div class="price">${inr(p)}</div>
+     <div class="btns"><button class="bi" data-info="${id}|${i}" aria-label="About ${n}">i</button><button class="bc" data-add="${id}|${i}" aria-label="Add ${n} to basket">${cart}</button></div>
     </div>
-    <div class="card-body">
-      <h4>${esc(p.name)} <span class="type">${TYPE_LABEL[p.type]}</span></h4>
-      <div class="price-row"><b>${fmt(p.price)}</b><small>${priceSuffix(p)}</small></div>
-      <ul class="mini-perks">${perks.map(x=>`<li>${esc(x)}</li>`).join("")}${more>0?`<li class="more">+${more} more perk${more>1?"s":""}</li>`:""}</ul>
-      <div class="card-actions">
-        <button class="btn btn-ghost" onclick="event.stopPropagation();openProduct('${p.id}')">Details</button>
-        <button class="btn btn-c" onclick="event.stopPropagation();quickAdd('${p.id}')"><i class="fa-solid fa-plus"></i> Add</button>
-      </div>
-    </div>
-  </article>`;
+   </div>`).join('')+`</div>`;
 }
-function renderShop(){
-  const s = SHOPS.find(x=>x.id===route.shop); if(!s) return go("#/store");
-  const cat = s.categories.find(c=>c.id===route.cat) || s.categories[0];
-  document.documentElement.style.setProperty("--realm", s.color);
-  $("#shopIco").innerHTML = `<i class="fa-solid ${s.icon}"></i>`;
-  $("#shopName").textContent = s.name + " Store"; $("#shopCrumb").textContent = s.name; $("#shopTag").textContent = s.tagline;
-  $("#shopSeg").innerHTML = SHOPS.map(x=>`<a href="#/store/${x.id}/${cat.id}" class="${x.id===s.id?"on":""}" style="--c:${x.color}"><i class="fa-solid ${x.icon}"></i> ${esc(x.name)}</a>`).join("");
-  $("#catTabs").innerHTML = s.categories.map(c=>`<a href="#/store/${s.id}/${c.id}" class="${c.id===cat.id?"on":""}"><i class="fa-solid ${c.icon}"></i> ${esc(c.name)} <span class="n">${c.items.length}</span></a>`).join("");
-  const types = new Set(cat.items.map(i=>i.type));
-  $("#catNote").innerHTML = types.has("monthly") ? `<div class="cat-note"><i class="fa-solid fa-calendar-days"></i> Ranks here are monthly. Buy 1 to 12 months at once. Buying again adds time on top.</div>`
-    : types.has("rank") ? `<div class="cat-note"><i class="fa-solid fa-infinity"></i> One-time payment. These ranks are yours forever.</div>`
-    : `<div class="cat-note"><i class="fa-solid fa-layer-group"></i> Stack up to 20 keys of each type in one order.</div>`;
-  const f = cat.id==="ranks" && s.featured && ITEMS[s.featured];
-  $("#featured").innerHTML = f ? `<div class="feat rv" style="--c:${f.color}">
-      ${ico(f)}
-      <div><div class="lbl">${esc(f.tag||"Featured")}</div><h3>${esc(f.name)} Rank</h3><ul>${f.perks.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-      <div class="side"><div class="price">${fmt(f.price)} <small>${priceSuffix(f)}</small></div><button class="btn btn-realm" style="--realm:${f.color}" onclick="openProduct('${f.id}')">View rank <i class="fa-solid fa-arrow-right"></i></button></div>
-    </div>` : "";
-  $("#grid").innerHTML = cat.items.map(i=>cardHTML(ITEMS[i.id])).join("");
-  observe();
+function reach(){
+  return back('','Reach us')+`<div class="grid">
+   <div class="prod rv"><div class="thumb">${px('mail',P({L:'#eaf4ff',D:'#9cc4f2'}))}<div class="tag">EMAIL</div></div>
+    <div class="pinfo contact"><h3>Email us</h3><span class="big">${EMAIL}</span>
+     <div class="row"><a class="cbtn" href="mailto:${EMAIL}">Send email</a><button class="cbtn alt" data-copy="${EMAIL}">Copy</button></div></div></div>
+   <div class="prod rv"><div class="thumb"><svg width="90" height="68" viewBox="0 0 127 96"><path fill="#5865f2" d="M107.7 8.1A105 105 0 0 0 81.5 0a72 72 0 0 0-3.4 6.8 97.7 97.7 0 0 0-29.1 0A72 72 0 0 0 45.6 0a105.9 105.9 0 0 0-26.3 8.1C2.8 32.6-1.7 56.6.5 80.2A105.7 105.7 0 0 0 32.7 96a77.7 77.7 0 0 0 6.9-11.1 68.4 68.4 0 0 1-10.9-5.2l2.7-2.1a75.6 75.6 0 0 0 64.3 0l2.7 2.1a68.7 68.7 0 0 1-10.9 5.2 77 77 0 0 0 6.9 11.1 105.3 105.3 0 0 0 32.2-16.2c2.6-27.3-4.5-51.1-18.9-72.1ZM42.5 65.7c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8S54 46 53.9 53s-5 12.7-11.4 12.7Zm42 0c-6.3 0-11.4-5.7-11.4-12.7s5-12.8 11.4-12.8S96 46 95.9 53s-5 12.7-11.4 12.7Z"/></svg><div class="tag">DISCORD</div></div>
+    <div class="pinfo contact"><h3>Join our Discord</h3><span class="big">discord.gg/X9euzfxEtW</span>
+     <div class="row"><a class="cbtn" href="${DISCORD}" target="_blank" rel="noopener">Join server</a><button class="cbtn alt" data-copy="${DISCORD}">Copy link</button></div></div></div>
+  </div>`;
 }
 
-/* ================= product modal ================= */
-let mQty = 1;
-function openProduct(id){
-  const p = ITEMS[id]; if(!p) return;
-  mQty = p.type==="rank" ? 1 : Math.max(1, cart[id]||1);
-  showModal(`<button class="icon-btn x" onclick="closeModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <div class="m-top" style="--c:${p.color}">${ico(p)}</div>
-    <div class="m-body" style="--c:${p.color}">
-      <h3>${esc(p.name)} ${p.tag?`<span class="tag" style="position:static;background:${p.color}">${esc(p.tag)}</span>`:""}</h3>
-      <div class="m-sub">${esc(p.shop.name)} · ${TYPE_LABEL[p.type]}${p.type==="monthly"?" rank (30 days per month)":p.type==="rank"?" rank":""}</div>
-      <ul class="perks">${p.perks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="buy-row">
-        ${p.type==="rank" ? `<div><span class="lbl">Duration</span><b>Permanent</b></div>`
-          : `<div><span class="lbl">${p.type==="monthly"?"Months":"Quantity"}</span>
-             <div class="stepper"><button onclick="mStep(-1)" aria-label="Less">−</button><span id="mQty">${mQty}</span><button onclick="mStep(1)" aria-label="More">+</button></div></div>`}
-        <div class="buy-total"><span id="mTotal">${fmt(p.price*mQty)}</span><small id="mSub">${p.type==="monthly"?mQty*30+" days":p.type==="key"?mQty+" key"+(mQty>1?"s":""):"one-time"}</small></div>
-      </div>
-      <div class="m-actions">
-        <button class="btn btn-ghost" onclick="setQty('${id}',mQty,true);closeModal()"><i class="fa-solid fa-cart-plus"></i> ${cart[id]?"Update cart":"Add to cart"}</button>
-        <button class="btn btn-realm" style="--realm:${p.color}" onclick="buyNow('${id}')">${DISCORD?`<i class="fa-brands fa-discord"></i> Buy now`:`Buy now <i class="fa-solid fa-arrow-right"></i>`}</button>
-      </div>
-    </div>`);
-  window._mItem = p;
-}
-function mStep(d){
-  const p = window._mItem; mQty = Math.min(MAX[p.type], Math.max(1, mQty+d));
-  $("#mQty").textContent = mQty; $("#mTotal").textContent = fmt(p.price*mQty);
-  $("#mSub").textContent = p.type==="monthly" ? mQty*30+" days" : mQty+" key"+(mQty>1?"s":"");
-}
-
-/* ================= cart ================= */
-function saveCart(){ ls.set("cart",cart); renderCart(); if(route.page==="shop") renderShop(); }
-function quickAdd(id){
-  const p = ITEMS[id];
-  if(p.type==="rank" && cart[id]) return toast(`${p.name} is already in your cart`,"fa-circle-info");
-  if((cart[id]||0) >= MAX[p.type]) return toast(`Max ${MAX[p.type]} for ${p.name}`,"fa-circle-info");
-  cart[id] = (cart[id]||0)+1; saveCart(); bump(); toast(`${p.name} added to cart`);
-}
-function setQty(id,q,notify){
-  const p = ITEMS[id]; q = Math.min(MAX[p.type], Math.max(0,q));
-  if(q) cart[id]=q; else delete cart[id];
-  saveCart(); bump(); if(notify) toast(`${p.name} ${q?"added to":"removed from"} cart`);
-}
-function bump(){ const b=$("#cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
-function cartTotals(){
-  const ids = Object.keys(cart).filter(id=>ITEMS[id]);
-  const sub = ids.reduce((s,id)=>s+ITEMS[id].price*cart[id],0);
-  const disc = coupon ? Math.round(sub*coupon.percent/100) : 0;
-  return { ids, sub, disc, total: sub-disc, count: ids.reduce((n,id)=>n+(ITEMS[id].type==="rank"?1:cart[id]),0) };
-}
-function renderCart(){
-  const t = cartTotals();
-  $("#cartCount").textContent = t.count;
-  $("#cartBtnTotal").textContent = t.count ? fmt(t.total) : "Cart";
-  if(!t.ids.length){
-    $("#cartBody").innerHTML = `<div class="empty"><i class="fa-solid fa-bag-shopping"></i><b style="color:var(--text)">Your cart is empty</b><br>Browse a realm and add something cool.<div style="display:flex;gap:8px;justify-content:center;margin-top:18px">${SHOPS.map(s=>`<a href="#/store/${s.id}" class="btn btn-sm btn-ghost" onclick="closeCart()"><i class="fa-solid ${s.icon}" style="color:${s.color}"></i> ${esc(s.name)}</a>`).join("")}</div></div>`;
-    $("#cartFoot").classList.add("hidden"); return;
-  }
-  $("#cartFoot").classList.remove("hidden");
-  $("#cartBody").innerHTML = SHOPS.map(s=>{
-    const lines = t.ids.filter(id=>ITEMS[id].shop.id===s.id); if(!lines.length) return "";
-    return `<div class="group-lbl" style="--c:${s.color}"><i class="fa-solid ${s.icon}"></i> ${esc(s.name)}</div>` + lines.map(id=>{ const p=ITEMS[id], q=cart[id]; return `
-      <div class="line" style="--c:${p.color}">
-        ${ico(p)}
-        <div class="info"><b>${esc(p.name)}</b><small>${p.type==="monthly"?`${q} month${q>1?"s":""} · ${q*30} days`:p.type==="rank"?"Lifetime rank":`${fmt(p.price)} each`}</small></div>
-        ${p.type==="rank"?"":`<div class="stepper"><button onclick="setQty('${id}',${q-1})" aria-label="Less">−</button><span>${q}</span><button onclick="setQty('${id}',${q+1})" aria-label="More">+</button></div>`}
-        <div class="amt">${fmt(p.price*q)}<br><button class="rm" onclick="setQty('${id}',0)">Remove</button></div>
-      </div>`}).join("");
-  }).join("");
-  $("#couponBox").innerHTML = coupon
-    ? `<div class="coupon-ok"><span><i class="fa-solid fa-tag"></i> ${esc(coupon.code)} · ${coupon.percent}% off</span><button onclick="removeCoupon()" aria-label="Remove coupon"><i class="fa-solid fa-xmark"></i></button></div>`
-    : `<div class="row"><div class="field" style="flex:1"><i class="fa-solid fa-tag"></i><input class="input" id="couponIn" placeholder="Coupon code" onkeydown="if(event.key==='Enter')applyCoupon(this.value)"></div><button class="btn btn-ghost" style="height:48px" onclick="applyCoupon($('#couponIn').value)">Apply</button></div>`;
-  $("#sum").innerHTML = `<div><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
-    ${coupon?`<div class="disc"><span>Discount (${coupon.percent}%)</span><span>−${fmt(t.disc)}</span></div>`:""}
-    <div class="tot"><span>Total</span><b>${fmt(t.total)}</b></div>
-    <div class="charge">${currency!=="INR"?`You'll be charged ${inr(t.total)} INR`:"Charged in INR"}</div>`;
-  if(!paying) setPaying(false);
-}
-function openCart(){ renderCart(); renderCheckoutUser(); document.body.classList.add("cart-open"); document.body.classList.remove("menu-open"); }
-function closeCart(){ document.body.classList.remove("cart-open"); }
-async function applyCoupon(code,fromBanner){
-  code = String(code||"").trim(); if(!code) return toast("Enter a coupon code","fa-circle-info");
-  try{
-    let d;
-    if(UPI){
-      const c = COUPONS.find(c=>c.active!==false && c.code.toUpperCase()===code.toUpperCase());
-      if(!c) throw new Error("That code isn't valid.");
-      d = { code:c.code.toUpperCase(), percent:c.percent };
-    } else {
-      const r = await fetch("/api/coupon/"+encodeURIComponent(code)); d = await r.json();
-      if(!r.ok) throw new Error(d.error);
-    }
-    coupon = d; ls.set("coupon",coupon); renderCart(); toast(`${d.code} applied: ${d.percent}% off`);
-    if(fromBanner) openCart();
-  }catch(e){ toast(e.message||"Couldn't check that code","fa-circle-xmark"); }
-}
-function removeCoupon(){ coupon=null; ls.set("coupon",null); renderCart(); }
-
-/* ================= user ================= */
-function renderUser(){
-  $("#sideHead").src = head(user,104);
-  $("#sideName").textContent = user || "Guest";
-  $("#sideSub").textContent = user ? "Purchases go to this account" : "Set your username to checkout faster";
-  $("#sideBtn").textContent = user ? "Change" : "Set";
-}
-function renderCheckoutUser(){
-  const gift = $("#giftT").checked;
-  $("#ignLbl").textContent = gift ? "Friend's Minecraft username" : "Your Minecraft username";
-  if(!gift && !$("#ign").value) $("#ign").value = user;
-  if(gift && $("#ign").value===user) $("#ign").value = "";
-  onIgnInput();
-}
-function onIgnInput(){ const v=$("#ign").value.trim(); $("#ignHead").src = head(v,52); $("#ign").classList.remove("err"); }
-function openAccount(){
-  showModal(`<div class="m-center">
-    <img src="${head(user,128)}" id="accHead" style="width:76px;height:76px;border-radius:18px;margin:0 auto 16px;image-rendering:pixelated" alt="">
-    <h3>${user?"Change username":"Who's playing?"}</h3><p>Enter your Minecraft username. We'll fill it in at checkout.</p>
-    <div class="field" style="margin-bottom:12px"><i class="fa-solid fa-user"></i><input class="input" id="accIn" maxlength="16" placeholder="Minecraft username" value="${esc(user)}"
-      oninput="$('#accHead').src=head(this.value.trim(),128)" onkeydown="if(event.key==='Enter')saveAccount()"></div>
-    <button class="btn btn-primary btn-block" onclick="saveAccount()">Save</button></div>`);
-  setTimeout(()=>$("#accIn")?.focus(),50);
-}
-function saveAccount(){
-  const v = $("#accIn").value.trim();
-  if(!IGN_RE.test(v)) return toast("Usernames are 3–16 letters, numbers or _","fa-circle-xmark");
-  user=v; ls.set("ign",v); renderUser(); if(!$("#giftT").checked) $("#ign").value=v; closeModal(); toast(`Hey ${v}, welcome aboard!`);
-}
-
-/* ================= checkout ================= */
-let paying = false;
-async function checkout(){
-  if(paying) return;
-  const t = cartTotals(); if(!t.ids.length) return;
-  const name = $("#ign").value.trim();
-  if(!IGN_RE.test(name)){ $("#ign").classList.add("err"); $("#ign").focus(); return toast("Enter a valid Minecraft username","fa-circle-xmark"); }
-  if(DISCORD) return goDiscord(t.ids.map(id=>({ p:ITEMS[id], q:cart[id] })), name, true);
-  if(UPI) return upiCheckout(name, t);
-  if(typeof Razorpay==="undefined") return toast("Payment window blocked. Disable your ad-blocker and retry.","fa-circle-xmark");
-  if(!$("#giftT").checked && !user){ user=name; ls.set("ign",name); renderUser(); }
-  setPaying(true);
-  try{
-    const r = await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({ ign:name, coupon:coupon?.code||"", items:t.ids.map(id=>({id,qty:cart[id]})) })});
-    const o = await r.json(); if(!r.ok) throw new Error(o.error||"Could not start payment");
-    const rzp = new Razorpay({
-      key:o.keyId, order_id:o.orderId, amount:o.amount, currency:o.currency, name:o.storeName,
-      description:`${t.count} item${t.count>1?"s":""} for ${name}`, image:new URL(CONFIG.logo,location.href).href,
-      notes:{ ign:name }, theme:{ color:"#13b5c9" },
-      config:{ display:{ blocks:{ upi:{ name:"Pay via UPI", instruments:[{method:"upi"}] } }, sequence:["block.upi"], preferences:{ show_default_blocks:true } } },
-      handler: resp => onPaid(resp,name),
-      modal:{ ondismiss(){ setPaying(false); } }
-    });
-    rzp.on("payment.failed", e => toast(e.error?.description || "Payment failed","fa-circle-xmark"));
-    rzp.open();
-  }catch(e){ toast(e.message,"fa-circle-xmark"); setPaying(false); }
-}
-async function onPaid(resp,name){
-  setPaying(false);
-  try{
-    const v = await fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(resp)});
-    const d = await v.json(); if(!v.ok) throw new Error(d.error);
-    cart={}; coupon=null; ls.set("coupon",null); saveCart(); closeCart(); loadStats();
-    showModal(`<div class="m-center"><div class="big" style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i></div>
-      <h3>Payment successful!</h3><p>Your items are on their way to <b style="color:var(--text)">${esc(name)}</b> in-game. This usually takes under a minute.</p>
-      <div class="chip" style="margin:-8px auto 20px">Order ${esc(d.orderId)}</div>
-      <button class="btn btn-primary btn-block" onclick="closeModal()">Awesome!</button></div>`);
-  }catch{
-    showModal(`<div class="m-center"><div class="big" style="color:var(--warn)"><i class="fa-solid fa-triangle-exclamation"></i></div>
-      <h3>Almost there</h3><p>Your payment went through but we couldn't confirm it here. <b style="color:var(--text)">Don't pay again</b>. It will be delivered automatically. If not, open a ticket with payment ID <b style="color:var(--text)">${esc(resp.razorpay_payment_id)}</b>.</p>
-      <a class="btn btn-primary btn-block" href="${CONFIG.discordInvite}" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Open Discord</a></div>`);
-  }
-}
-function setPaying(b){ paying=b; const btn=$("#payBtn"); btn.disabled=b;
-  btn.innerHTML = b ? `<i class="fa-solid fa-spinner fa-spin"></i> <span>Opening…</span>`
-    : DISCORD ? `<i class="fa-brands fa-discord"></i> <span>Buy ${fmt(cartTotals().total)} on Discord</span>`
-    : `<i class="fa-solid fa-lock"></i> <span>Pay ${fmt(cartTotals().total)} securely</span>`; }
-
-/* ================= Discord checkout ================= */
-// "Buy now" in a product pop-up
-function buyNow(id){
-  setQty(id, mQty);
-  if(!DISCORD){ closeModal(); return openCart(); }
-  goDiscord([{ p:ITEMS[id], q:mQty }], user, false);
-}
-// Copies the order for a Discord ticket, then sends the player to the Discord server.
-function goDiscord(list, name, fromCart){
-  const code = "OMC-" + Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
-  const sub = list.reduce((s,x)=>s+x.p.price*x.q,0);
-  const disc = fromCart && coupon ? Math.round(sub*coupon.percent/100) : 0;
-  const lines = list.map(({p,q})=>`- ${p.shop.name} ${p.name}${p.type==="monthly"?` (${q} month${q>1?"s":""})`:p.type==="key"?` x${q}`:""}: ${inr(p.price*q)}`);
-  const text = [`Order ${code}`, `Username: ${name || "(type your Minecraft username)"}`, ...lines,
-    disc ? `Coupon: ${coupon.code} (-${inr(disc)})` : "", `Total: ${inr(sub-disc)}`].filter(Boolean).join("\n");
-  ls.set("orders",[{code,name,text,at:new Date().toISOString()},...ls.get("orders",[])].slice(0,10));
-  copyText(text);
-  closeCart();
-  showModal(`<div class="m-center"><div class="big" style="color:#5865f2"><i class="fa-brands fa-discord"></i></div>
-    <h3>Taking you to Discord…</h3><p>Your order <b style="color:var(--text)">${code}</b> is copied. Open a ticket and paste it there so staff can complete your purchase.</p>
-    <a class="btn btn-primary btn-block" href="${CONFIG.discordInvite}"><i class="fa-brands fa-discord"></i> Go now</a></div>`);
-  setTimeout(()=>{ location.href = CONFIG.discordInvite; }, 1400);
-}
-
-/* ================= UPI checkout (GitHub Pages mode) ================= */
-function upiCheckout(name, t){
-  if(!CONFIG.upiId) return toast("Payments aren't set up yet. Please contact staff on Discord.","fa-circle-xmark");
-  const code = "OMC-" + Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
-  const amount = t.total.toFixed(2);
-  const lines = t.ids.map(id=>{ const p=ITEMS[id], q=cart[id];
-    return `${p.shop.name} ${p.name}${p.type==="monthly"?` (${q} month${q>1?"s":""})`:p.type==="key"?` x${q}`:""}`; });
-  const link = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(code+" "+name)}`;
-  const summary = [`Order ${code}`,`Username: ${name}`,...lines.map(l=>"- "+l),coupon?`Coupon: ${coupon.code} (${coupon.percent}% off)`:"",`Paid: ₹${amount} to ${CONFIG.upiId}`].filter(Boolean).join("\n");
-  ls.set("orders",[{code,name,lines,amount,at:new Date().toISOString()},...ls.get("orders",[])].slice(0,10));
-  window._upiSummary = summary;
-  const mobile = matchMedia("(pointer:coarse)").matches;
-  showModal(`<button class="icon-btn x" onclick="closeModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <div class="m-body upi">
-      <div class="eyebrow">Step 1 · Pay with UPI</div>
-      <h3>Pay ${inr(amount)}</h3>
-      <p class="m-sub">Scan with GPay, PhonePe, Paytm or any UPI app. The amount and order code are filled in for you.</p>
-      <div class="qr-wrap"><div id="qr"></div></div>
-      <div class="upi-id"><span>UPI ID</span><b>${esc(CONFIG.upiId)}</b><button class="btn btn-sm btn-ghost" onclick="copyText('${esc(CONFIG.upiId)}','UPI ID copied')"><i class="fa-regular fa-copy"></i></button></div>
-      ${mobile?`<a class="btn btn-primary btn-block" href="${esc(link)}"><i class="fa-solid fa-mobile-screen-button"></i> Open UPI app</a>`:""}
-      <div class="eyebrow" style="margin-top:22px">Step 2 · Send proof</div>
-      <p class="m-sub" style="margin-bottom:12px">After paying, open a ticket on Discord with your <b style="color:var(--text)">order code</b> and payment screenshot. Staff will give you your items in-game.</p>
-      <div class="order-box"><div class="order-code">${code}<button class="btn btn-sm btn-ghost" onclick="copyText(window._upiSummary,'Order details copied')"><i class="fa-regular fa-copy"></i> Copy details</button></div>
-        <div class="muted" style="font-size:13px">${esc(name)} · ${lines.map(esc).join(" · ")}</div></div>
-      <div class="m-actions" style="margin-top:16px">
-        <a class="btn btn-ghost" href="${CONFIG.discordInvite}" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Open Discord</a>
-        <button class="btn btn-primary" onclick="upiDone()">I've paid</button>
-      </div>
-    </div>`);
-  try{ new QRCode($("#qr"),{ text:link, width:190, height:190, colorDark:"#000000", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.M }); }
-  catch{ $("#qr").innerHTML = `<p class="muted" style="padding:20px;font-size:13px">QR code couldn't load. Pay to the UPI ID below.</p>`; }
-}
-function upiDone(){
-  copyText(window._upiSummary);
-  cart={}; coupon=null; ls.set("coupon",null); saveCart(); closeCart();
-  showModal(`<div class="m-center"><div class="big" style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i></div>
-    <h3>Thanks for supporting OceaniaMC!</h3><p>Your order details are copied. Paste them in a Discord ticket with your payment screenshot and staff will deliver your items.</p>
-    <a class="btn btn-primary btn-block" href="${CONFIG.discordInvite}" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Open a ticket</a></div>`);
-}
-function copyText(s,msg){ (navigator.clipboard?.writeText(s)||Promise.reject()).then(()=>msg&&toast(msg),()=>{}); }
-
-/* ================= recent + goal ================= */
-function renderRecent(){
-  const html = stats.recent?.length ? stats.recent.map(r=>`<div class="recent-row"><img src="${head(r.ign,72)}" alt="" loading="lazy">
-      <div><b>${esc(r.ign)}</b> bought <span>${esc(r.item)}</span>${r.more>0?` +${r.more}`:""}</div><small>${ago(r.at)}</small></div>`).join("")
-    : `<div class="empty-s">No purchases yet. Be the first to support ${esc(CONFIG.name)}!</div>`;
-  $("#recentHome").innerHTML = html; $("#recentShop").innerHTML = html;
-}
-function renderGoal(){
-  const g = stats.goal;
-  const html = g ? (()=>{ const pct = Math.min(100, Math.round(g.raised/g.target*100)); return `
-    <div class="panel-h"><h4><i class="fa-solid fa-bullseye"></i> ${esc(g.label)}</h4><span class="chip">${pct}%</span></div>
-    <div class="goal-num"><b>${fmt(g.raised)}</b><span class="muted">of ${fmt(g.target)}</span></div>
-    <div class="bar"><span data-w="${pct}"></span></div>
-    <div class="goal-foot"><span>Every purchase keeps the servers running</span></div>`; })() : "";
-  ["#goalHome","#goalShop"].forEach(s=>{ const el=$(s); el.innerHTML=html; el.classList.toggle("hidden",!g); });
-  requestAnimationFrame(()=>$$(".bar span").forEach(b=>b.style.width=b.dataset.w+"%"));
-}
-
-/* ================= router ================= */
-function go(h){ location.hash = h; }
-function parse(){
-  const p = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
-  if(p[0]==="store" && p[1]) return { page:"shop", shop:p[1], cat:p[2] };
-  if(p[0]==="store") return { page:"store" };
-  if(p[0]==="help") return { page:"help" };
-  return { page:"home" };
-}
+/* reveal on scroll, staggered */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+let first=true;
 function render(){
-  const prev = route; route = parse();
-  $$(".page").forEach(el=>el.classList.toggle("show", el.id==="page-"+route.page));
-  const key = route.page==="shop" ? route.shop : route.page;
-  $$("#links a").forEach(a=>a.classList.toggle("on", a.dataset.r===key));
-  document.body.classList.remove("menu-open"); closeCart(); closeModal();
-  if(route.page!=="shop") document.documentElement.style.setProperty("--realm","#2dd4e6");
-  if(route.page==="shop") renderShop();
-  const sameShop = prev.page==="shop" && route.page==="shop" && prev.shop===route.shop;
-  if(!sameShop) scrollTo({top:0,behavior:"instant"});
-  const titles = { home:"", store:"Store · ", help:"Help · ", shop:(SHOPS.find(s=>s.id===route.shop)?.name||"")+" Store · " };
-  document.title = (titles[route.page]||"") + CONFIG.name;
-  observe();
+  const h=location.hash.slice(1);
+  v.className='view';
+  v.innerHTML = h==='ranks'||h==='keys'?chooser(h): CAT[h]?list(h): h==='reach-us'?reach(): home();
+  v.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(still?0:i*90+(first?1300:0))+'ms';io.observe(el);setTimeout(()=>el.style.transitionDelay='',1400+i*90+(first?1300:0))});
+  bindTilt();
+  if(h&&!first){v.focus({preventScroll:true});scrollTo({top:v.getBoundingClientRect().top+scrollY-30,behavior:still?'auto':'smooth'})}
+  first=false;
 }
-function renderAll(){
-  $("#homeRealms").innerHTML = SHOPS.map(s=>realmCard(s)).join("");
-  $("#storeRealms").innerHTML = SHOPS.map(s=>realmCard(s,true)).join("");
-  renderCart(); renderGoal(); render();
+function route(){
+  if(first||still){render();return}
+  v.classList.add('out');setTimeout(render,230);
+}
+addEventListener('hashchange',route);
+
+/* 3D tilt + pointer-lit cards, smoothed with lerp */
+function bindTilt(){
+  if(!fine||still)return;
+  v.querySelectorAll('.cat').forEach(el=>{
+    let tx=0,ty=0,cx=0,cy=0,raf=0;
+    const step=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;el.style.setProperty('--rx',(-cy*10).toFixed(2)+'deg');el.style.setProperty('--ry',(cx*12).toFixed(2)+'deg');
+      if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)raf=requestAnimationFrame(step);else raf=0};
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;
+      el.style.setProperty('--px',(e.clientX-r.left)+'px');el.style.setProperty('--py',(e.clientY-r.top)+'px');el.classList.add('hov');raf||(raf=requestAnimationFrame(step))});
+    el.addEventListener('pointerleave',()=>{tx=ty=0;el.classList.remove('hov');raf||(raf=requestAnimationFrame(step))});
+  });
+  v.querySelectorAll('.prod').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--px',(e.clientX-r.left)+'px');el.style.setProperty('--py',(e.clientY-r.top)+'px')}));
 }
 
-/* ================= misc ================= */
-function showModal(h){ $("#modalBox").innerHTML=h; $("#modal").classList.add("show"); }
-function closeModal(){ $("#modal").classList.remove("show"); }
-let tt;
-function toast(m,icon="fa-circle-check"){ const t=$("#toast"); t.querySelector("i").className="fa-solid "+icon; t.querySelector("span").textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2400); }
-function copyIP(){ (navigator.clipboard?.writeText(CONFIG.ip)||Promise.reject()).then(()=>toast("IP copied! See you in-game"),()=>toast(CONFIG.ip,"fa-server")); }
-const io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.08}) : null;
-function observe(){ $$(".page.show .rv:not(.in)").forEach((el,i)=>{ if(io){ el.style.transitionDelay=Math.min(i,6)*50+"ms"; io.observe(el);} else el.classList.add("in"); }); }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeModal(); closeCart(); } });
-addEventListener("hashchange",render);
+/* ---------- state ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('oc_'+k))??d}catch{return d}},set(k,x){try{localStorage.setItem('oc_'+k,JSON.stringify(x))}catch{}}};
+let basket=store.get('basket',[]), ign=store.get('ign','');
+function paint(){
+  $('count').textContent=basket.length;
+  $('ign').textContent=ign||'None';
+  $('loginHint').textContent=ign?'Logged in as':'Click to login';
+  $('head').innerHTML=`<div style="width:44px">${px('head',P({H:'#3b2a1a',S:'#e8b48a',W:'#fff',B:'#1f6fe0',N:'#9a5a3a'}))}</div>`;
+}
+const bump=()=>{const c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),350)};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied!')}catch{toast(t)}}
 
-/* ================= boot ================= */
-initStatic(); loadServer();
-loadProducts().then(()=>{ renderAll(); loadStats(); }).catch(()=>{
-  $("#homeRealms").innerHTML = $("#storeRealms").innerHTML = `<div class="empty-s">Couldn't load the store. Please refresh.</div>`; render();
+/* item flies into the basket */
+function fly(fromEl){
+  const svg=fromEl.closest('.prod')?.querySelector('.thumb svg');const target=$('openBasket');
+  if(!svg||still){bump();return}
+  const a=svg.getBoundingClientRect(),b=target.getBoundingClientRect();
+  const f=document.createElement('div');f.className='fly';f.innerHTML=svg.outerHTML;
+  f.style.left=a.left+a.width/2-30+'px';f.style.top=a.top+a.height/2-30+'px';document.body.appendChild(f);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${dx}px,${dy}px) scale(.3) rotate(540deg)`;f.style.opacity='.2'}));
+  setTimeout(()=>{f.remove();bump()},900);
+}
+
+const dlg=$('dlg');
+function modal(t,html){$('dlgT').textContent=t;$('dlgB').innerHTML=html;dlg.open||dlg.showModal()}
+$('dlgX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function orderText(){
+  const tot=basket.reduce((a,b)=>a+b.p,0);
+  return `OceaniaMC order\nIGN: ${ign||'(not set)'}\n`+basket.map(b=>`- ${b.n} (${b.m}) ${inr(b.p)}`).join('\n')+`\nTotal: ${inr(tot)}`;
+}
+function showBasket(){
+  if(!basket.length)return modal('Your basket',`<p class="empty">Your basket is empty. Pick a rank or key to get started.</p>`);
+  const tot=basket.reduce((a,b)=>a+b.p,0);
+  modal('Your basket',basket.map((b,i)=>`<div class="li" style="animation-delay:${i*60}ms"><div>${esc(b.n)}<small>${esc(b.m)} · ${inr(b.p)}</small></div><button data-rm="${i}">Remove</button></div>`).join('')+
+   `<div class="tot"><span>Total</span><span>${inr(tot)}</span></div>
+   ${ign?'':`<p>Tip: log in with your Minecraft username first so staff know who to give it to.</p>`}
+   <p>To pay, copy your order and send it to our team in a Discord ticket or by email (${EMAIL}).</p>
+   <button class="cbtn" id="copyOrder">Copy order</button>
+   <a class="cbtn alt" href="${DISCORD}" target="_blank" rel="noopener">Open Discord</a>`);
+}
+function showLogin(){
+  modal('Login',`<form id="lf"><label for="ignIn">Minecraft username</label><input id="ignIn" name="ign" maxlength="16" autocomplete="off" value="${esc(ign)}" placeholder="Steve" required>
+  <button class="cbtn" type="submit">Continue</button>${ign?'<button class="cbtn alt" type="button" id="logout">Log out</button>':''}</form>`);
+  setTimeout(()=>$('ignIn')?.focus(),50);
+}
+
+/* ripple on buttons */
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.btns button,.cbtn');if(!b||still)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');
+  d.className='rip-fx';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),700);
 });
-setInterval(loadStats, 60000);
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-add],[data-info],[data-rm],[data-copy],#copyOrder,#logout');
+  if(!t)return;
+  if(t.dataset.go!==undefined){if(location.hash.slice(1)===t.dataset.go)route();else location.hash=t.dataset.go;return}
+  if(t.dataset.copy)return copy(t.dataset.copy);
+  if(t.id==='copyOrder')return copy(orderText(),'Order copied — paste it in your ticket');
+  if(t.id==='logout'){ign='';store.set('ign',ign);paint();dlg.close();return}
+  if(t.dataset.rm){basket.splice(+t.dataset.rm,1);store.set('basket',basket);paint();showBasket();return}
+  const [id,i]=(t.dataset.add||t.dataset.info).split('|'),[n,p]=CAT[id].items[i],m=CAT[id].mode;
+  if(t.dataset.add){basket.push({n,p,m});store.set('basket',basket);paint();if(dlg.open)dlg.close();fly(t);toast(n+' added to basket');return}
+  modal(n,`<p><b>${n}</b> for ${m}.</p><div class="tot"><span>Price</span><span>${inr(p)}</span></div><p>For the full list of what's included, ask in our Discord or email ${EMAIL}.</p><button class="cbtn" data-add="${id}|${i}">Add to basket</button>`);
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='lf')return;e.preventDefault();ign=$('ignIn').value.trim().slice(0,16);store.set('ign',ign);paint();dlg.close();toast(ign?'Welcome, '+ign+'!':'Logged out')});
+$('openBasket').onclick=showBasket;$('openLogin').onclick=showLogin;
+$('copyIp').onclick=()=>copy(IP,'IP copied: '+IP);
+
+/* ---------- bubbles ---------- */
+if(!still){const bb=$('bubbles');for(let i=0;i<16;i++){const b=document.createElement('span');b.className='bub';const s=6+Math.random()*18;
+  b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()*80-40)|0}px;animation-duration:${7+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;bb.appendChild(b)}}
+
+/* ---------- snow with depth ---------- */
+const cv=$('snow'),cx=cv.getContext('2d');let flakes=[],dpr=Math.min(devicePixelRatio||1,2);
+function size(){cv.width=cv.offsetWidth*dpr;cv.height=cv.offsetHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const W=cv.offsetWidth,H=cv.offsetHeight;flakes=Array.from({length:Math.min(160,W/8)},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z,r:.6+z*2.4,s:.25+z*.9,d:Math.random()*6.3}})}
+let pxm=0,pym=0,sx=0,sy=0,vis=true,last=performance.now();
+function tick(now){
+  const dt=Math.min(3,(now-last)/16.67);last=now;
+  const W=cv.offsetWidth,H=cv.offsetHeight;cx.clearRect(0,0,W,H);
+  sx+=(pxm-sx)*.06;sy+=(pym-sy)*.06;
+  for(const f of flakes){f.y+=f.s*dt;f.d+=.012*dt;f.x+=Math.sin(f.d)*.35*dt;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+    cx.globalAlpha=.35+f.z*.6;cx.beginPath();cx.arc(f.x+sx*f.z*30,f.y+sy*f.z*15,f.r,0,6.3);cx.fillStyle='#fff';cx.fill()}
+  /* parallax for logo and cubes */
+  $('logo').style.translate=`${sx*-14}px ${sy*-10}px`;
+  cubes.forEach(c=>c.el.style.transform=`translate(${sx*c.d}px,${sy*c.d}px)`);
+  if(vis)requestAnimationFrame(tick);
+}
+const cubes=[...document.querySelectorAll('.cubes span')].map(el=>({el,d:+el.dataset.d}));
+const ro=new ResizeObserver(()=>{size();if(still)tick(performance.now())});ro.observe(cv);
+const hio=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was&&!still){last=performance.now();requestAnimationFrame(tick)}});hio.observe($('hero'));
+if(!still)requestAnimationFrame(tick);
+
+/* pointer glow + scroll progress */
+addEventListener('pointermove',e=>{pxm=e.clientX/innerWidth-.5;pym=e.clientY/innerHeight-.5;
+  document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
+const prog=$('prog');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
+
+/* loader */
+const hide=()=>$('load').classList.add('done');
+if(document.readyState==='complete')setTimeout(hide,700);else addEventListener('load',()=>setTimeout(hide,700));
+setTimeout(hide,2500);
+
+paint();route();
+}
 </script>
 </body>
 </html>
